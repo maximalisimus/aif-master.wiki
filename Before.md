@@ -73,11 +73,45 @@ BIOS использует основную загрузочную запись (
 
 Обновить BIOS до UEFI невозможно. Единственный способ перейти на новую технологию – это обновить оборудование.
 
-Поэтому говоря про загрузку в режиме BIOS имеется введу запуск ОС или Live диска в данном режиме используя загрузочную запись MBR этой ОС или диска. Говоря про UEFI режим - запуск в данном режиме используя загрузочные записи UEFI и «.efi» файлы запуска для работы в данном режиме. 
+Загрузочный сектор – это физический сектор или раздел на диске или флеш карте. В этом разделе содержится информация о процессе загрузки для загрузки операционной системы. 
 
-Важность ещё заключается в том, что разметка (разбивка) разделов жесктих или твердотельных дисков ПК на разделы будет значительно отличаться друг от друга в каждом из режимов для корретного запуска ОС после установки, а также возможности сосуществования рядом с любыми другими ОС - будь то Windows, Linux или MacOS. 
+Когда компьютер включается, BIOS или UEFI начинает искать подсказки в первом секторе каждого устройства хранения, подключенного к системе для того, чтобы узнать, как запускать систему. 
 
-Также могут значительно отличаться друг от друга и способы записи одного и того же образа диска ОС на флешку для запуска каждого из режимов вашего Live диска. А уж тем более если говорить о поддержке возможности запуска флешки в виде Live диска в обоих режимах.
+Для системы, содержащей один жесткий диск, содержит один загрузочный сектор, который может быть либо основной загрузочной записью (MBR), либо загрузочной записью тома (VBR, а точнее её часто называют PBR).
+
+В MBR такой сектор является первым сектором любого отформатированного жесткого диска, поэтому BIOS сначала просматривает память MBR. После загрузки данных MBR, компьютер может найти расположение операционной системы в активном разделе. Если ничего не находит, переходит к PBR.
+
+PBR (Partition Boot Record), так же называют volume boot record (VBR) - микрокод в начальном секторе раздела диска, который тоже содержит информацию, какой загрузчик искать.
+
+Таким образом, мы можем иметь несколько исполняемых кодов. Один основной. И другой, как бы резервный, на случай отсутствия первого. Однако линуксовый **LDLINUX.SYS** требует наличия своего микрокода в **MBR**, чтобы обращаться к нему в процессе загрузки; виндовсовые загрузчики могут обойтись без наличия соответствующего микрокода в **MBR**.
+
+Тип **MBR** - **NT 5.x/6.x**, 1 сектор:
+
+* Файл **io.sys** для **MS-DOS**, **Windows 95/98/МЕ**
+* Файл **ntldr** для **Windows XP**
+* Файл **bootmgr** для **Windows Vista/7/8/8.1**
+
+Тип **MBR** - **Grub4DOS**, 18 секторов:
+
+* Файл **grldr** для **Grub4DOS**
+
+Тип **MBR** - **LILO/GRUB** и др. линуксовые (к-во секторов по разному):
+
+* Файл **syslinux.sys**
+* Файл **ldlinux.sys**
+* Файл **isolinux.bin**
+
+Загрузчик является не загрузочной областью, а файлом (типа **ЕХЕ**-шника, бинарный). Загрузочные области содержат исполняемый код для процессора, который файлом не является. Но если такой код поместить в файл, то **Grub4DOS** способен заставить процессор его выполнить. Название файла загрузчика вовсе не обязательно должно совпадать с его **MBR**, таким образом, можно не меняя **MBR/PBR** поменять загрузчик.
+
+BIOS выполняет проверку системы, определение и проверку периферийных устройств, затем находит загрузочное устройство. Обычно BIOS проверяет наличие загрузочных носителей USB и в оптических приводах и в случае неудачи обращается к жестким дискам. Порядок опроса дисков можно изменить, но в большинстве случаев сначала проверяется основное IDE-устройство на главной шине IDE или SATA-устройство с установленным флагом загрузки. Затем BIOS загружает в память программу из основной загрузочной записи (MBR), которая находится в первом секторе устройства. MBR имеет размер 512 байт, содержит загрузчик (набор машинных инструкций для загрузки компьютера) и таблицу разделов. Как только BIOS найдет загрузчик и поместит его в память, ему будет передано управление. 
+
+Загрузчик первой стадии представляет собой машинный код в основной загрузочной записи. Его целью является поиск загрузчика второй стадии и загрузка его первой части в память.
+
+Например. При установке Windows 7 мы можем увидеть следующие загрузочные записи в MBR и PBR:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-224.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-225.png">
 
 ---
 
@@ -135,43 +169,7 @@ This script also offers a simplified version of the pre-configuration and assemb
 
 ## <a name="EngBiosUEFI">What is BIOS and UEFI? What's the difference? Why is it important to know?</a>
 
-Usually, users do not think about the device of a PC or laptop until it fails. Few people have heard about UEFI at all, and even more so, only a select few know how it differs from the BIOS. For example, when using the word "bios", some users vaguely imagine an archaic blue interface that does not support mouse control.
 
-This is far from the case!
-
-BIOS is the basic input/output system that is stored in the computer's motherboard. The BIOS starts working immediately when the PC is turned on, the system launches hardware components and a program to boot Windows or another operating system.
-
-New computers use UEFI, a universal interface for expandable firmware, but it is still called "bios" in the old way, so as not to confuse users once again. UEFI is a modern solution that supports larger hard drives, loads faster, has a clear graphical interface and supports mouse control!
-
-The BIOS is used to boot the OS, check the health of the hardware and configure the PC. For example, to change the configuration of the hard disk, the order of loading the OS (from a hard disk, USB flash drive or other media) and setting the system time. These settings will be saved in the memory of the motherboard.
-
-In addition, the BIOS performs a POST — self-test after switching on to check the hardware configuration. If something is wrong, an error message or a beep is displayed. 
-
-The BIOS is outdated. Since its creation, the BIOS has hardly developed qualitatively. 
-
-UEFI supports BIOS emulation, so users still have the opportunity to work on legacy OS.
-
-Secure Boot support allows you to check that the OS boot has not been changed by malware. UEFI allows remote configuration and debugging. The BIOS can't do that.
-
-In fact, UEFI is an independent operating system running on top of the PC firmware. It can be stored in flash memory on the motherboard or downloaded from other sources (hard disk and other media).
-
-Motherboards with UEFI from different manufacturers will have different interface and functionality. It all depends on the specific model, but the basic settings will be the same for any computer.
-
-The BIOS uses the master boot record (MBR) to store information about the hard disk data, while the UEFI uses the GUID partition table (GPT).
-
-The main difference between the two is that MBR uses 32-bit entries in its table, which limits the total number of physical partitions. Each partition can have a size of no more than 2 TB, and GPT uses 64-bit entries in its table, which greatly expand the possibilities of the size of the hard disk.
-
-The total number of partitions on a disk with an MBR structure is four main, additional - one. There can be up to 12 additional sections. The maximum volume of any partition is 2 TB.
-
-In the GPT table, the total number of main partitions can already be up to 128 with a maximum volume of up to 8 Zeta bytes.
-
-It is not possible to update the BIOS to UEFI. The only way to switch to a new technology is to upgrade the equipment.
-
-Therefore, speaking about booting in BIOS mode, I will enter the launch of the OS or Live disk in this mode using the MBR boot record of this OS or disk. Speaking of UEFI mode - start in this mode using UEFI boot records and ".efi" startup files to work in this mode. 
-
-The importance also lies in the fact that the partitioning (splitting) of partitions of LCD or solid-state PC disks into partitions will differ significantly from each other in each of the modes for the correct launch of the OS after installation, as well as the possibility of coexistence next to any other OS - be it Windows, Linux or macOS. 
-
-The ways of writing the same OS disk image to a USB flash drive to run each of the modes of your Live disk may also differ significantly from each other. And even more so if we talk about supporting the possibility of launching a USB flash drive as a Live disk in both modes.
 
 ---
 
