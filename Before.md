@@ -16,6 +16,8 @@
 3. [Запись образа диска Archlinux на флешку (в Linux, в Windows, BIOS, UEFI).](#WriteImage)
 4. [BIOS и меню запуска ПК.](#BIOSMenu)
 5. [Как проверить какой режим запущен (в Linux, в Windows) ?](#UEFI)
+6. [Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).](#PartedBoot)
+7. [Разметка дисков остальных разделов в MBR и UEFI.](#PartedElse)
 
 ---
 
@@ -171,6 +173,26 @@ BIOS выполняет проверку системы, определение 
 
 ---
 
+## <a name="PartedBoot">Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).</a>
+
+
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
+## <a name="PartedElse">Разметка дисков остальных разделов в MBR и UEFI.</a>
+
+
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
 <a name="English"></a>
 
 # Before running the script
@@ -186,6 +208,8 @@ BIOS выполняет проверку системы, определение 
 3. [Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows, BIOS, UEFI).](#EngWriteImage)
 4. [BIOS and PC startup menu.](#EngBIOSMenu)
 5. [How to check which mode is running (on Linux, on Windows)?](#EngUEFI)
+6. [Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).](#EngPartedBoot)
+7. [Partitioning of disks of other partitions in MBR and UEFI.](#engPartedElse)
 
 ---
 
@@ -340,3 +364,24 @@ In simpler words, when we talk about booting the system in one mode or another, 
 [To the table of contents](#EngOglavlenie)
 
 ---
+
+## <a name="EngPartedBoot">Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).</a>
+
+
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
+## <a name="engPartedElse">Partitioning of disks of other partitions in MBR and UEFI.</a>
+
+
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
