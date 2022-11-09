@@ -211,7 +211,99 @@ This script also offers a simplified version of the pre-configuration and assemb
 
 ## <a name="EngBiosUEFI">What is BIOS and UEFI? What's the difference? Why is it important to know?</a>
 
+Usually, users do not think about the device of a PC or laptop until it fails. Few people have heard about UEFI at all, and even more so, only a select few know how it differs from the BIOS. For example, when using the word "bios", some users vaguely imagine an archaic blue interface that does not support mouse control.
 
+This is far from the case!
+
+BIOS is the basic input/output system that is stored in the computer's motherboard. The BIOS starts working immediately when the PC is turned on, the system launches hardware components and a program to boot Windows or another operating system.
+
+New computers use UEFI, a universal interface for expandable firmware, but it is still called "bios" in the old way, so as not to confuse users once again. UEFI is a modern solution that supports larger hard drives, loads faster, has a clear graphical interface and supports mouse control!
+
+The BIOS is used to boot the OS, check the health of the hardware and configure the PC. For example, to change the configuration of the hard disk, the order of loading the OS (from a hard disk, USB flash drive or other media) and setting the system time. These settings will be saved in the memory of the motherboard.
+
+In addition, the BIOS performs a POST — self-test after switching on to check the hardware configuration. If something is wrong, an error message or a beep is displayed. 
+
+The BIOS is outdated. Since its creation, the BIOS has hardly developed qualitatively. 
+
+UEFI supports BIOS emulation, so users still have the opportunity to work on legacy OS.
+
+Secure Boot support allows you to check that the OS boot has not been changed by malware. UEFI allows remote configuration and debugging. The BIOS can't do that.
+
+In fact, UEFI is an independent operating system running on top of the PC firmware. It can be stored in flash memory on the motherboard or downloaded from other sources (hard disk and other media).
+
+Motherboards with UEFI from different manufacturers will have different interface and functionality. It all depends on the specific model, but the basic settings will be the same for any computer.
+
+The BIOS uses the master boot record (MBR) to store information about the hard disk data, while the UEFI uses the GUID partition table (GPT).
+
+The main difference between the two is that MBR uses 32-bit entries in its table, which limits the total number of physical partitions. Each partition can have a size of no more than 2 TB, and GPT uses 64-bit entries in its table, which significantly expand the possibilities of the size of the hard disk.
+
+The total number of partitions on a disk with an MBR structure is four main, additional - one. There can be up to 12 additional sections. The maximum volume of any partition is 2 TB.
+
+In the GPT table, the total number of main partitions can already be up to 128 with a maximum volume of up to 8 Zeta bytes.
+
+It is not possible to update the BIOS to UEFI. The only way to switch to a new technology is to upgrade the equipment.
+
+**Please note that the disk marked up in the GPT table may not be able to be read in any way in a system loaded in BIOS mode (for example, Windows 7). GPT is not compatible with MBR. MBR with GPT are quite compatible and get along well. I.e., you are always welcome to read the MBR disk in the same Windows 10 loaded in UEFI mode. At the same time, in Linux, it does not matter in which table the disk is marked up. In any case, it is possible not only to read it, but also to write data to it.**
+
+This knowledge is important when partitioning disks. When creating a disk partition table in the BIOS (MBR), you must select **MBR** or **dos**. When creating a disk partition table in **GPT** respectively **GPT**.
+
+A boot sector is a physical sector or partition on a disk or flash card. This section contains information about the boot process to boot the operating system.
+
+When the computer turns on, the BIOS or UEFI starts looking for hints in the first sector of each storage device connected to the system in order to find out how to start the system. 
+
+For a system containing one hard disk, it contains one boot sector, which can be either a master boot record (MBR) or a volume boot record (VBR, or rather it is often called PBR).
+
+In MBR, such a sector is the first sector of any formatted hard disk, so the BIOS first scans the MBR memory. After downloading the MBR data, the computer can find the location of the operating system in the active partition. If it finds nothing, it goes to PBR.
+
+PBR (Partition Boot Record), also called volume boot record (VBR) is a microcode in the initial sector of the disk partition, which also contains information about which bootloader to look for.
+
+So we can have multiple executable codes. One main one. And another, as if a backup, in case the first one is missing. However, linux **LDLINUX.SYS ** requires its own microcode in **MBR** to access it during the boot process; Windows boot loaders can do without the presence of the corresponding microcode in **MBR**.
+
+Type **MBR** - **NT 5.x/6.x**, 1 sector:
+
+* File **io.sys ** for **MS-DOS**, **Windows 95/98/ME**
+* File **ntldr** for **Windows XP**
+* File **bootmgr** for **Windows Vista/7/8/8.1**
+
+Type **MBR** - **Grub4DOS**, 18 sectors:
+
+* File **grldr** for **Grub4DOS**
+
+Type **MBR** - **LILO/GRUB** and other Linux (number of sectors in different ways):
+
+* File **syslinux.sys**
+* File **ldlinux.sys**
+* File **isolinux.bin**
+
+The loader is not a boot area, but a file (like **EXE**-shnik, binary). Boot areas contain executable code for the processor, which is not a file. But if such code is placed in a file, then **Grub4DOS** is able to force the processor to execute it. The name of the loader file does not necessarily have to match its **MBR**, so you can change the loader without changing **MBR/PBR**.
+
+The BIOS performs a system check, identifies and checks peripherals, then finds the boot device. Usually, the BIOS checks for USB bootable media in optical drives and, in case of failure, accesses hard drives. The order of disk polling can be changed, but in most cases, the main IDE device on the IDE main bus or the SATA device with the boot flag set is checked first. Then the BIOS loads the program from the master boot record (MBR), which is located in the first sector of the device, into memory. The MBR has a size of 512 bytes, contains a loader (a set of machine instructions for booting a computer) and a partition table. As soon as the BIOS finds the bootloader and puts it in memory, control will be transferred to it. 
+
+The loader of the first stage is the machine code in the master boot record. Its purpose is to find the loader of the second stage and load its first part into memory.
+
+For example. When installing Windows 7, we can see the following boot records in MBR and PBR:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-224.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-225.png">
+
+After installing any Linux, these entries change as follows:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-226.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-227.png">
+
+When using **EFI**, the following happens:
+
+1. The bootloader **EFI** starts. Its task is to select a device for further booting, similar to the user's choice of a device when using **BIOS**.
+2. After selecting the device, the bootloader finds the system partition on the disk (**EFI System partition**) and loads from it the file responsible for further loading of the operating system. This file is always located at the same address. For **amd64** this is **/efi/boot/bootx64.efi**. **ESR** is determined by the loader by a specific **GUID** and formatted in the **FAT** system.
+3. After transferring control to the OS loader from the system partition **ESR**, the further process continues as usual and depends on the operating system.
+
+All this knowledge is needed to, at least, correctly burn Live CD/DVD/USB disk images not only to outdated CDs, but also to your own flash cards. After all, the situation is also such that everyone's favorite **UltraISO** is not suitable for these purposes ** to put it mildly!** And as much as possible to understand and correctly mark up the hard drives or solid-state drives of your PCs.
+
+Otherwise, if you need to install **Linux** next to **Windows**, you can forget about the correct boot of both systems. In this case, the boot mode - *BIOS* or *UEFI* will no longer matter to you.
+
+In simpler words, when we talk about booting the system in one mode or another, we have to introduce predefined restrictions on the equipment used. As well as the method of loading the system or the multi-boot menu, which provides the appropriate instructions for transferring further control of the loading of a particular system. When mentioning storage devices, we have to introduce hard drives, solid-state drives - internal and external, including USB, as well as large-volume flash cards.
 
 ---
 
