@@ -51,19 +51,39 @@ BIOS — базовая система ввода-вывода, которая �
 
 Новые компьютеры используют UEFI — универсальный интерфейс расширяемой прошивки, но его все равно по старинке называют «биос», чтобы не путать пользователей лишний раз. UEFI — это современное решение, которое поддерживает жесткие диски большего объема, быстрее загружается, имеет понятный графический интерфейс и поддерживает управление мышью!
 
+Существует также ещё и так называемый **«Phoenix Bios»**. Это тот же самый обычный **BIOS**, но сильно урезанный и имеет меньшее количество доступных настраиваемых параметров. Чаще всего встречается только в ноутбуках. 
+
+Самое интересное заключается в том, что в новых ноутбуках уже давно встроен UEFI, а настройка всё ещё может осуществляться через **«Phoenix Bios»**. В наиболее дорогие модели встраивают именно **«EFI Bios Utility»** интерфейс управления глобальными параметрами оборудования ПК.
+
 BIOS используется загрузки ОС, проверки работоспособности «железа» и настройки ПК. Например, для изменения конфигурации жесткого диска, порядка загрузки ОС (с жесткого диска, флешки или другого носителя) и установки системного времени. Эти настройки сохранятся в памяти материнской платы.
 
-Кроме того, BIOS проводит POST — самотестирование после включения для проверки конфигурации оборудования. Если что-то не в порядке, выводится сообщение об ошибке или звуковой сигнал. 
+Кроме того, **BIOS** проводит **POST** — самотестирование после включения для проверки конфигурации оборудования. Если что-то не в порядке, выводится сообщение об ошибке или звуковой сигнал. 
 
-BIOS устарел. Со времени своего создания BIOS почти не развивался качественно. 
+**BIOS устарел.** Со времени своего создания *BIOS* почти не развивался качественно. 
 
-UEFI поддерживает эмуляцию BIOS, так что у пользователей остается возможность работать на устаревших ОС.
+**UEFI поддерживает эмуляцию BIOS**, так что у пользователей остается возможность работать на устаревших ОС.
 
-Поддержка Secure Boot позволяет проверить, что загрузку ОС не изменила вредоносная программа. UEFI позволяет проводить удаленную настройку и отладку. BIOS так не умеет.
+Поддержка Secure Boot позволяет проверить, что загрузку ОС не изменила вредоносная программа.  Чаще всего его оключают для возможности установки не сертефицированных ОС.
 
-По сути, UEFI — самостоятельная операционная система, работающая поверх прошивки ПК. Она может храниться во флэш-памяти на материнской плате или загружаться из других источников (жесткий диск и другие носители).
+Также **UEFI** позволяет проводить удаленную настройку и отладку. **BIOS** так не умеет.
 
-Материнские платы с UEFI от разных производителей будут иметь разный интерфейс и функционал. Все зависит от конкретной модели, но базовые настройки будут одинаковыми для любого компьютера.
+По сути, **UEFI** — самостоятельная операционная система, работающая поверх прошивки ПК. Она может храниться во флэш-памяти на материнской плате или загружаться из других источников (жесткий диск и другие носители).
+
+Материнские платы с *UEFI* от разных производителей будут иметь разный интерфейс и функционал. Все зависит от конкретной модели, но базовые настройки будут одинаковыми для любого компьютера.
+
+Старый архаичный **«BIOS»** может выглядеть следующим образом:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/bios.png">
+
+**«Phoenix Bios»** может выглядеть примерно так:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/phoenix.png">
+
+На каждой модели ПК будет свой UEFI интерфейс и утилита **«EFI Bios Utility»** будет выглядеть по разному в зависимости от производителя. У Asus она может быть примерно такая:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/uefi.png">
+
+**Обновить BIOS до UEFI невозможно. Единственный способ перейти на новую технологию – это обновить оборудование.**
 
 BIOS использует основную загрузочную запись (MBR) для сохранения информации о данных жесткого диска, в то время как UEFI – таблицу разделов GUID (GPT).
 
@@ -72,8 +92,6 @@ BIOS использует основную загрузочную запись (
 Общее количество разделов на диске со структурой MBR - четыре основных, дополнительных - один. Дополнительных разделов может быть до 12. Максимальный объем любого раздела 2 ТБ.
 
 В таблице GPT общее количество основных разделов уже может быть до 128 максимальным объемом до 8 Зета Байт.
-
-Обновить BIOS до UEFI невозможно. Единственный способ перейти на новую технологию – это обновить оборудование.
 
 **Обратите внимание, что диск размеченный в таблицу GPT никак может не удасться прочитать в системе загруженной в режиме BIOS (например Windows 7). GPT с MBR не совместимы. MBR с GPT вполне себе совместимы и спокойно уживаются. Т.е. прочитать MBR диск в том же Windows 10, загруженной в режиме UEFI - всегда пожалуйста. При этом в Linux не имеет значения в какой таблице размечен диск. Его в любом случае возможно не только прочитать, но и записать на него данные.**
 
@@ -107,9 +125,9 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 * Файл **ldlinux.sys**
 * Файл **isolinux.bin**
 
-Загрузчик является не загрузочной областью, а файлом (типа **ЕХЕ**-шника, бинарный). Загрузочные области содержат исполняемый код для процессора, который файлом не является. Но если такой код поместить в файл, то **Grub4DOS** способен заставить процессор его выполнить. Название файла загрузчика вовсе не обязательно должно совпадать с его **MBR**, таким образом, можно не меняя **MBR/PBR** поменять загрузчик.
+Загрузчик является не загрузочной областью, а файлом (типа **ЕХЕ**-шника, бинарный). Загрузочные области содержат исполняемый код для процессора, который файлом не является. Но если такой код поместить в файл, то загрузчик, например, **Grub4DOS**, способен заставить процессор его выполнить. Название файла загрузчика вовсе не обязательно должно совпадать с его **MBR**, таким образом, можно не меняя **MBR/PBR** поменять загрузчик.
 
-BIOS выполняет проверку системы, определение и проверку периферийных устройств, затем находит загрузочное устройство. Обычно BIOS проверяет наличие загрузочных носителей USB и в оптических приводах и в случае неудачи обращается к жестким дискам. Порядок опроса дисков можно изменить, но в большинстве случаев сначала проверяется основное IDE-устройство на главной шине IDE или SATA-устройство с установленным флагом загрузки. Затем BIOS загружает в память программу из основной загрузочной записи (MBR), которая находится в первом секторе устройства. MBR имеет размер 512 байт, содержит загрузчик (набор машинных инструкций для загрузки компьютера) и таблицу разделов. Как только BIOS найдет загрузчик и поместит его в память, ему будет передано управление. 
+**BIOS** выполняет проверку системы, определение и проверку периферийных устройств, затем находит загрузочное устройство. Обычно BIOS проверяет наличие загрузочных носителей USB и в оптических приводах и в случае неудачи обращается к жестким дискам. Порядок опроса дисков можно изменить, но в большинстве случаев сначала проверяется основное IDE-устройство на главной шине IDE или SATA-устройство с установленным флагом загрузки. Затем BIOS загружает в память программу из основной загрузочной записи (MBR), которая находится в первом секторе устройства. MBR имеет размер 512 байт, содержит загрузчик (набор машинных инструкций для загрузки компьютера) и таблицу разделов. Как только BIOS найдет загрузчик и поместит его в память, ему будет передано управление. 
 
 Загрузчик первой стадии представляет собой машинный код в основной загрузочной записи. Его целью является поиск загрузчика второй стадии и загрузка его первой части в память.
 
@@ -131,11 +149,11 @@ BIOS выполняет проверку системы, определение 
 2. После выбора устройства, загрузчик находит на диске системный раздел (**EFI System partition**) и загружает с него файл, отвечающий за дальнейшую загрузку операционной системы. Данный файл всегда расположен по одному адресу. Для **amd64** это **/efi/boot/bootx64.efi**. **ESR** определяется загрузчиком по определенному **GUID** и отформатирована в системе **FAT**.
 3. После передачи управления загрузчику ОС из системного раздела **ESR**, дальнейший процесс продолжается как обычно и зависит от операционной системы.
 
-Все эти знания нужны, чтобы, как минимум, правильно записывать Live CD/DVD/USB образы дисков не только на устаревшие компакт диски, но и на ваши же флеш карты. Ведь дело обстоит ещё и так, что всеми любимая **UltraISO** для этих целей **мягко говоря, не подходит!** А как максимум понимать и правильно размечать жесткие диски или твердотельные накопители ваших ПК.
+Все эти знания нужны, чтобы, как минимум, правильно записывать **Live CD/DVD/USB** образы дисков не только на устаревшие компакт диски, но и на флеш карты. Ведь дело обстоит ещё и так, что всеми любимая **UltraISO** для этих целей **мягко говоря, не подходит!** Необходимо ведь ещё и понимать как правильно размечать жесткие диски или твердотельные накопители ПК.
 
-Иначе в случае, когда вам необходимо установить **Linux** рядом с **Windows** - о корректной загрузки обоих систем можете забыть. При этом режим загрузки - *BIOS* или *UEFI* уже не будет для вас иметь значения.
+Иначе в случае, когда вам необходимо установить **Linux** рядом с **Windows** - о корректной загрузки обоих систем можете забыть. При этом режим загрузки - *BIOS* или *UEFI* уже не будет иметь значения.
 
-Говоря более простыми словами когда мы говорим о загрузке системы в том или ином режиме мы имеем введу заранее определённые ограничения на используемое оборудование. А также способ загрузки системы или мультизагрузочного меню, в котором представленны соответствующие инструкции для передачи дальнейшего управления загрузкой той или иной системы. При упоминании устройств хранения мы имеем введу жесткие диски, тервдотельные накопители - внутренние и внешние, в том числе USB, а также флеш карты больших объемов.
+Говоря более простыми словами когда мы говорим о загрузке системы в том или ином режиме мы имеем введу заранее определённые ограничения на используемое оборудование. А также способ загрузки системы или мультизагрузочного меню, в котором представленны соответствующие инструкции для передачи дальнейшего управления и загрузки той или иной ОС. 
 
 ---
 
@@ -243,19 +261,39 @@ BIOS is the basic input/output system that is stored in the computer's motherboa
 
 New computers use UEFI, a universal interface for expandable firmware, but it is still called "bios" in the old way, so as not to confuse users once again. UEFI is a modern solution that supports larger hard drives, loads faster, has a clear graphical interface and supports mouse control!
 
+There is also a so-called **"Phoenix Bios"**. This is the same regular **BIOS**, but heavily stripped down and has fewer configurable parameters available. Most often found only in laptops. 
+
+The most interesting thing is that UEFI has been built into new laptops for a long time, and configuration can still be done via **"Phoenix Bios"**. In the most expensive models, it is **"EFI Bios Utility"** that is integrated into the interface for managing global parameters of PC equipment.
+
 The BIOS is used to boot the OS, check the health of the hardware and configure the PC. For example, to change the configuration of the hard disk, the order of loading the OS (from a hard disk, USB flash drive or other media) and setting the system time. These settings will be saved in the memory of the motherboard.
 
-In addition, the BIOS performs a POST — self-test after switching on to check the hardware configuration. If something is wrong, an error message or a beep is displayed. 
+In addition, **BIOS** conducts **POST** self—testing after switching on to check the hardware configuration. If something is wrong, an error message or a beep is displayed. 
 
-The BIOS is outdated. Since its creation, the BIOS has hardly developed qualitatively. 
+**The BIOS is outdated.** Since its creation, *BIOS* has hardly developed qualitatively. 
 
-UEFI supports BIOS emulation, so users still have the opportunity to work on legacy OS.
+**UEFI supports BIOS emulation**, so users still have the opportunity to work on legacy OS.
 
-Secure Boot support allows you to check that the OS boot has not been changed by malware. UEFI allows remote configuration and debugging. The BIOS can't do that.
+Secure Boot support allows you to check that the OS boot has not been changed by malware.  Most often it is turned on for the possibility of installing non-certified OS.
 
-In fact, UEFI is an independent operating system running on top of the PC firmware. It can be stored in flash memory on the motherboard or downloaded from other sources (hard disk and other media).
+Also **UEFI** allows remote configuration and debugging. **BIOS** can't do that.
 
-Motherboards with UEFI from different manufacturers will have different interface and functionality. It all depends on the specific model, but the basic settings will be the same for any computer.
+In fact, **UEFI** is an independent operating system running on top of the PC firmware. It can be stored in flash memory on the motherboard or downloaded from other sources (hard disk and other media).
+
+Motherboards with *UEFI* from different manufacturers will have different interface and functionality. It all depends on the specific model, but the basic settings will be the same for any computer.
+
+The old archaic **"BIOS"** may look like this:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/bios.png">
+
+**"Phoenix Bios"** may look something like this:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/phoenix.png">
+
+Each PC model will have its own UEFI interface and the utility **"EFI Bios Utility"** will look different depending on the manufacturer. For Asus, it can be something like this:
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/uefi.png">
+
+**It is not possible to update the BIOS to UEFI. The only way to switch to a new technology is to upgrade the equipment.**
 
 The BIOS uses the master boot record (MBR) to store information about the hard disk data, while the UEFI uses the GUID partition table (GPT).
 
@@ -264,8 +302,6 @@ The main difference between the two is that MBR uses 32-bit entries in its table
 The total number of partitions on a disk with an MBR structure is four main, additional - one. There can be up to 12 additional sections. The maximum volume of any partition is 2 TB.
 
 In the GPT table, the total number of main partitions can already be up to 128 with a maximum volume of up to 8 Zeta bytes.
-
-It is not possible to update the BIOS to UEFI. The only way to switch to a new technology is to upgrade the equipment.
 
 **Please note that the disk marked up in the GPT table may not be able to be read in any way in a system loaded in BIOS mode (for example, Windows 7). GPT is not compatible with MBR. MBR with GPT are quite compatible and get along well. I.e., you are always welcome to read the MBR disk in the same Windows 10 loaded in UEFI mode. At the same time, in Linux, it does not matter in which table the disk is marked up. In any case, it is possible not only to read it, but also to write data to it.**
 
@@ -299,9 +335,9 @@ Type **MBR** - **LILO/GRUB** and other Linux (number of sectors in different way
 * File **ldlinux.sys**
 * File **isolinux.bin**
 
-The loader is not a boot area, but a file (like **EXE**-shnik, binary). Boot areas contain executable code for the processor, which is not a file. But if such code is placed in a file, then **Grub4DOS** is able to force the processor to execute it. The name of the loader file does not necessarily have to match its **MBR**, so you can change the loader without changing **MBR/PBR**.
+The loader is not a boot area, but a file (like **EXE**-shnik, binary). Boot areas contain executable code for the processor, which is not a file. But if such code is placed in a file, then the loader, for example, **Grub4DOS**, is able to force the processor to execute it. The name of the loader file does not necessarily have to match its **MBR**, so you can change the loader without changing **MBR/PBR**.
 
-The BIOS performs a system check, identifies and checks peripherals, then finds the boot device. Usually, the BIOS checks for USB bootable media in optical drives and, in case of failure, accesses hard drives. The order of disk polling can be changed, but in most cases, the main IDE device on the IDE main bus or the SATA device with the boot flag set is checked first. Then the BIOS loads the program from the master boot record (MBR), which is located in the first sector of the device, into memory. The MBR has a size of 512 bytes, contains a loader (a set of machine instructions for booting a computer) and a partition table. As soon as the BIOS finds the bootloader and puts it in memory, control will be transferred to it. 
+**BIOS** performs a system check, identifies and checks peripherals, then finds the boot device. Usually, the BIOS checks for USB bootable media in optical drives and, in case of failure, accesses hard drives. The order of disk polling can be changed, but in most cases, the main IDE device on the main IDE bus or the SATA device with the boot flag set is checked first. The BIOS then loads the program into memory from the master boot record (MBR), which is located in the first sector of the device. The MBR has a size of 512 bytes, contains a loader (a set of machine instructions for booting a computer) and a partition table. As soon as the BIOS finds the bootloader and puts it in memory, control will be transferred to it. 
 
 The loader of the first stage is the machine code in the master boot record. Its purpose is to find the loader of the second stage and load its first part into memory.
 
@@ -323,11 +359,9 @@ When using **EFI**, the following happens:
 2. After selecting the device, the bootloader finds the system partition on the disk (**EFI System partition**) and loads from it the file responsible for further loading of the operating system. This file is always located at the same address. For **amd64** this is **/efi/boot/bootx64.efi**. **ESR** is determined by the loader by a specific **GUID** and formatted in the **FAT** system.
 3. After transferring control to the OS loader from the system partition **ESR**, the further process continues as usual and depends on the operating system.
 
-All this knowledge is needed to, at least, correctly burn Live CD/DVD/USB disk images not only to outdated CDs, but also to your own flash cards. After all, the situation is also such that everyone's favorite **UltraISO** is not suitable for these purposes ** to put it mildly!** And as much as possible to understand and correctly mark up the hard drives or solid-state drives of your PCs.
+All this knowledge is needed to, at least, correctly burn **Live CD/DVD/USB** disk images not only to outdated CDs, but also to flash cards. After all, the situation is also such that everyone's favorite **UltraISO** is not suitable for these purposes ** to put it mildly!** It is also necessary to understand how to properly mark up hard drives or PC solid-state drives.
 
-Otherwise, if you need to install **Linux** next to **Windows**, you can forget about the correct boot of both systems. In this case, the boot mode - *BIOS* or *UEFI* will no longer matter to you.
-
-In simpler words, when we talk about booting the system in one mode or another, we have to introduce predefined restrictions on the equipment used. As well as the method of loading the system or the multi-boot menu, which provides the appropriate instructions for transferring further control of the loading of a particular system. When mentioning storage devices, we have to introduce hard drives, solid-state drives - internal and external, including USB, as well as large-volume flash cards.
+Otherwise, if you need to install **Linux** next to **Windows**, you can forget about the correct boot of both systems. In this case, the boot mode - *BIOS* or *UEFI* will no longer matter.
 
 ---
 
