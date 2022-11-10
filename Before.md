@@ -222,7 +222,7 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 
 Ничего страшного - нажимайте горячие клавиши на клавиатуре: **Win + R**, затем в появившееся окно введите следующую команду. Можете её прямо скопировать и вставить:
 
-```
+``` cmd
 compmgmt.msc
 ```
 
@@ -234,7 +234,7 @@ compmgmt.msc
 
 Для упрощения запуска виртуальной машины создайте следующий *Bat*-файл, например, **qemu.bat**, со следующим содержимым в любой удобной для вас папке. Работать одинаково будет как на **Windows 7**, так и на **Windows 10**.
 
-```
+``` cmd
 @cd/d "%~dp0"
 @echo off
 SET PATH=C:\Qemu\;%PATH%
@@ -276,7 +276,7 @@ qemu-system-x86_64 ^
 
 Если убрать 2 строки - **-L** и **-drive ...OVMF_CODE...**, то можно будет проверить флешку в режиме **BIOS**. 
 
-```
+``` cmd
 @cd/d "%~dp0"
 @echo off
 SET PATH=C:\Qemu\;%PATH%
@@ -302,7 +302,129 @@ qemu-system-x86_64 ^
 
 ### <a name="WriteLinux">В Linux.</a>
 
+* Сам образ ОС - **Archlinux**. 
+	+ Скачать можно с [оф. сайта](https://archlinux.org/download/) раздела *Downloads.
+	+ Предпочитаю скачивать с [Зеркала Yandex репозитория](https://mirror.yandex.ru/archlinux/iso/). **Обратите Внимание**, что тут есть доп. папки по годам и месяцам. Заходите в самый последний, т.е. самый новый.
 
+Далее необходимо установить некоторый список пакетов. В частности нужна виртуальная машина **Qemu**, также как и в **Windows** для проверки флешки после записи на неё образа диска системы, а также эмулятор **UEFI Bios Utility**. Все остальные утилиты по умолчанию должны быть встроены в любой **Linux**.
+
+В **Arch**-еподоных системах (Например, Manjaro, Arcolinux) установка производится следующим образом:
+
+``` bash
+$ sudo pacman -S qemu qemu-img qemu-base qemu-desktop qemu-tools qemu-ui-gtk edk2-ovmf qemu-full --noconfirm
+```
+
+Многие профессионалы могли бы заметить, что пакет **qemu** - это группа пакетов виртуальной машины. Однако, она не включает в себя привычный **GTK** интерфейс отображения работы - **qemu-ui-gtk**, т.е. дисплей работы самой виртуальной машины как таковой.  Плюс к этому вы ещё и не установите пакет **edk2-ovmf** для доступа к микрокоду эмуляции **UEFI Bios Utility**.
+
+Также и **qemu-full** включает в себя все стоящие перед ним пакеты.
+
+Однако, дело всё в том, что в последние годы, все пакеты в Linux системах постоянно дискретизируют, т.е. урезают и разделяют на пакет и библиотеку к пакету. Поэтому вы не можете быть уверены, что установив один лишь **qemu-full** вы установите и привычный **GTK** интерфейс для работы с виртуальной машиной. Иначе вы рискуете получить вместо запуска виртуальной машины - удалённый дисплей на неком порту доступа.
+
+Я с этим удалённым дисплеем полдня промучился, пока не понял, что не хватает одного единственного пакета для запуска **GTK** интерфейса.
+
+**Лучше просто установите полностью весь перечисленный список пакетов и не мучайтесь.**
+
+Далее необходимо определится к какому устройству подключена флешка:
+
+```
+$ lsblk
+$ fdisk -l
+```
+
+Где, 
+
+* lsblk - отобразить все блочный устройства.
+* fdisk - отобразить все диски с таблицами разделов.
+
+У меня флешка на **16 ГБ - Silicon Power**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-239.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-240.png">
+
+И здесь мы видим что это блочное устройство - **sdc**, т.к. у меня 2 диска - один твердотельный накопитель со всеми ОС (знаю, что плохо, но работает в разы быстрее), другой жесткий диск, подключенный через салазки в ноутбуке вместо DVD привода в качестве доп. объема для хранения данных.
+
+Блочные устройства обозначаются без букв. Разделы у блочных устройств обозначаются уже цифрами. Когда речь идёт о записи загрузчика или образа на устройство - используется - то самое найденное наименование без цифр.
+
+Перед наименованием блочного устройство обязательно надо дописать **«/dev/»**, т.е. в для данного примера - «/dev/sdc».
+
+Теперь определимся где у на образ диска. Я для своего удобства пере-запущу консоль находясь в папке загрузок по умоланию.
+
+`$ ls` - отобразить информацию о файлах.
+
+Теперь можно записать образ диска на флешку.
+
+```
+dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sync
+```
+
+**of=/dev/sdc** - у вас может быть другое блочное устройство. 
+
+После записи можно проверить как автоматически создались 2 раздела на флешке - для BIOS и UEFI режимов.
+
+`$ lsblk`
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-241.png">
+
+Для проверки записанной флешки с помощью виртуальной машины **Qemu** создайте файл с любым наименованием, например - **«qemu.sh»** и поместите в него следующее содержимое для запуска виртуальной машины:
+
+```
+#!/bin/bash
+
+qemu-system-x86_64 \
+-enable-kvm \
+-cpu host \
+-smp cores=1 \
+-m 1048 \
+-machine q35 \
+-device intel-iommu \
+-vga virtio \
+-device e1000,netdev=wan \
+-netdev user,id=wan \
+-boot menu=on \
+-L . \
+-drive file=/usr/share/ovmf/x64/OVMF_CODE.fd,if=pflash,format=raw,unit=0,readonly=on \
+-hda /dev/sdc
+```
+
+Поясним некоторые из пунктов. Остальные объяснены в разделе [«в Windows»](#WriteImage).
+
+* enable-kvm - включаем полную виртуализацию KVM (Kernel Virtual Machine) для ускорения работы виртуальной машины, если таковая поддерживается. Если не поддерживается просто уберите эту строку.
+* cpu - процессор. В данном случае - продублировать параметры хоста.
+* hda - здесь устройства указываются несколько иначе - способом описанным выше.
+
+Теперь необходимо сделать файл испольняемым, а затем запустить его. Запустите консоль из папки в которой вы создали **«qemu.sh»** файл.
+
+```
+$ ls
+$ chmod +x ./qemu.sh
+$ ./qemu.sh
+```
+
+Либо вы можете сразу запустить файл следующей командой: `$ sh ./qemu.sh`
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-243.png">
+
+Теперь также уберем 2 строки - **-L** и **-drive ...OVMF_CODE...**, чтобы можно было проверить флешку в режиме **BIOS**. 
+
+```
+#!/bin/bash
+
+qemu-system-x86_64 \
+-enable-kvm \
+-cpu host \
+-smp cores=1 \
+-m 1048 \
+-machine q35 \
+-device intel-iommu \
+-vga virtio \
+-device e1000,netdev=wan \
+-netdev user,id=wan \
+-boot menu=on \
+-hda /dev/sdc
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-245.png">
 
 ---
 
@@ -363,6 +485,8 @@ qemu-system-x86_64 ^
 1. [Introduction.](#EngStart)
 2. [What is BIOS and UEFI? What's the difference? Why is it important to know?](#EngBiosUEFI)
 3. [Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).](#EngWriteImage)
+	* [In Windows](#EngWriteWindows)
+	* [In Linux](#EngWriteLinux)
 4. [BIOS and PC startup menu.](#EngBIOSMenu)
 5. [How to check which mode is running (on Linux, on Windows)?](#EngUEFI)
 6. [Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).](#EngPartedBoot)
@@ -400,9 +524,9 @@ BIOS is the basic input/output system that is stored in the computer's motherboa
 
 New computers use UEFI, a universal interface for expandable firmware, but it is still called "bios" in the old way, so as not to confuse users once again. UEFI is a modern solution that supports larger hard drives, loads faster, has a clear graphical interface and supports mouse control!
 
-There is also a so-called **"Phoenix Bios"**. This is the same regular **BIOS**, but heavily stripped down and has fewer configurable parameters available. Most often found only in laptops. 
+There is also a so-called **Phoenix Bios**. This is the same regular **BIOS**, but heavily stripped down and has fewer configurable parameters available. Most often found only in laptops. 
 
-The most interesting thing is that UEFI has been built into new laptops for a long time, and configuration can still be done via **"Phoenix Bios"**. In the most expensive models, it is **"EFI Bios Utility"** that is integrated into the interface for managing global parameters of PC equipment.
+The most interesting thing is that UEFI has been built into new laptops for a long time, and configuration can still be done via **Phoenix Bios**. In the most expensive models, it is **EFI Bios Utility** that is integrated into the interface for managing global parameters of PC equipment.
 
 The BIOS is used to boot the OS, check the health of the hardware and configure the PC. For example, to change the configuration of the hard disk, the order of loading the OS (from a hard disk, USB flash drive or other media) and setting the system time. These settings will be saved in the memory of the motherboard.
 
@@ -420,7 +544,7 @@ In fact, **UEFI** is an independent operating system running on top of the PC fi
 
 Motherboards with *UEFI* from different manufacturers will have different interface and functionality. It all depends on the specific model, but the basic settings will be the same for any computer.
 
-The old archaic **"BIOS"** may look like this:
+The old archaic **BIOS** may look like this:
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/bios.png">
 
@@ -460,7 +584,7 @@ So we can have multiple executable codes. One main one. And another, as if a bac
 
 Type **MBR** - **NT 5.x/6.x**, 1 sector:
 
-* File **io.sys ** for **MS-DOS**, **Windows 95/98/ME**
+* File **io.sys** for **MS-DOS**, **Windows 95/98/ME**
 * File **ntldr** for **Windows XP**
 * File **bootmgr** for **Windows Vista/7/8/8.1**
 
@@ -510,7 +634,266 @@ Otherwise, if you need to install **Linux** next to **Windows**, you can forget 
 
 ## <a name="EngWriteImage">Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).</a>
 
+### <a name="EngWriteWindows">In Windows.</a>
 
+Being in Windows - the first thing we need to download a few additional utilities. 
+
+* The OS image itself is **Archlinux**. 
+	+ You can download from [of. site](https://archlinux.org/download/) of the *Downloads section.
+	+ I prefer to download from [Yandex Repository Mirror](https://mirror .yandex.ru/archlinux/iso /). **Please note** that there are additional folders by year and month. Go to the latest one, i.e. the newest one.
+* Utility ** Rufus** for writing an image to a flash card.
+	+ [Official Website](https://rufus.ie/)
+	+ Download the latest version. At the moment it is [Version 3.20p](https://github.com/pbatard/rufus/releases/download/v3.20/rufus-3.20p.exe). *p* means **portable**, portable, portable.
+* Virtual Machine utility **Qemu** for checking a recorded flash card in 2 different modes - **BIOS** and **UEFI**. Yes, it is her, because she emulates the best of all PC startup in ** mode with UEFI**, even with its complete absence and incompatibility.
+	+ For **Windows** download the version for your architecture from [of. site](https://www.qemu.org/download/#windows). 
+        - For the 32-bit version, you will most likely go [here](https://qemu.weilnetz.de/w32 /). **Please note** that there are also folders for sorting by year. ** I do not recommend downloading directly from here. It is better to go to the folder of this year and download the latest stable version from there **.
+        - For the 64-bit version, you will most likely go [here](https://qemu.weilnetz.de/w64 /). **Please note** that there are also folders for sorting by year. ** I do not recommend downloading directly from here. It is better to go to the folder of this year and download the latest stable version from there **.
+	+ To check the flash drive in **UEFI** mode, 2 additional files are needed for software emulation ** UEFI Bios utility **.
+		- [OVMF_CODE-x86](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x86.fd) to emulate 32-bit UEFI.
+		- [OVMF_CODE-x64](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x64.fd) to emulate 64-bit UEFI.
+
+Run *Rufus* and set the following parameters:
+
+1. Device - the desired flash card;
+2. Download method - select the disk image;
+3. Partition scheme - **MBR**;
+4. Target system - **BIOS or UEFI**;
+5. You can specify any volume label, but no more than 15 (it seems) characters;
+6. File system - **FAT32**;
+7. Cluster size - you can leave it by default, or you can choose 4096k (or 4M);
+8. Quick formatting;
+9. Create an extended label and device icon;
+10. 1 pass.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-228.png ">
+
+Press **START**. 
+
+** In the next window, you must select * Recording in DD-image mode*, otherwise you risk not starting the system in any of the modes in principle.**
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-229.png ">
+
+Then confirm that you want to burn this image to the selected flash card.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-230.png ">
+
+As soon as the recording is over, we will install the camera and check the flash card for multiloading. 
+
+**Please Note!** There is 1 nuance in installing Qemu.
+
+During installation, the location of the installation directory should not contain spaces. I.e. install in standard **program files** or **program files (x86)** not allowed, because problems may arise with the launch of the utility. It is better to avoid them immediately.
+
+If you have already installed it, it's okay - delete and install it again. Only now create a directory along the path in advance, for example **C:\Qemu \\**. This will be quite enough.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-231.png ">
+
+Next, we need to understand which disk should be connected to the virtual machine **Qemu**. Traditionally, when writing disk images to a flash card or CD, there should be one USB flash drive in the PC. However, most often you, like many others, can have several flash cards inserted into your PC. For example, you forgot to extract one of them, and now you don't want to extract everything in a row in order to understand which one you need to connect to a virtual machine for verification.
+
+It's okay - press hot keys on the keyboard: **Win + R**, then enter the following command in the window that appears. You can copy and paste it directly:
+
+``` cmd
+compmgmt.msc
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-232.png ">
+
+For example, I specifically inserted an additional USB flash drive. I have it on 64 GB, but over time it will be displayed as 57 GB. It's time to replace it, it's a pity. So, in this case, we see that it is necessary to connect ** Disk 1 **.
+
+Now, to check in **UEFI** mode, we will need the same **OVMF_CODE-x64.fd** file.
+
+To simplify the virtual machine startup, create the following *Bat* file, for example, **qemu.bat**, with the following contents in any folder convenient for you. It will work the same on both **Windows 7** and **Windows 10**.
+
+``` cmd
+@cd/d "%~dp0"
+@echo is off
+SET PATH=C:\Qemu\;%way%
+qemu-system-x86_64 ^
+-smp cores=1 ^
+-m 1024 ^
+-q35 car ^
+-intel-iommu device ^
+-vga virtio ^
+-device e1000,netdev=wan ^
+-user netdev,id=wan ^
+-boot menu=enabled ^
+- L. ^
+-file on disk=OVMF_CODE-x64.fd,if=pflash,format=raw,unit=0,read-only=on ^
+- hda\\.\Physical drive1
+```
+
+Now it is necessary to make some explanations.
+
+* The very first line is needed to be able to run the file as an administrator, so that **Windows 10** does not set the default directory - **Program files (x86)**, it does not affect **Windows 7 in any way. 
+* SET THE PATH - this line specifies the full path to the installed virtual machine **Qemu**.
+* qemu-system-x86_64 - the virtual machine itself. With a 32-bit host OS, you should try to run either with it or with **qemu-system-i386**.
+* ^ - tick - line transition, otherwise the remaining parameters of all lines will not be applied.
+* smp cores - the number of cores to run the virtual machine. Even if you have a multi-core PC - 1, it is quite enough to check the flash drive. Well, if you have only 1 single core, no changes will occur.
+* m - the amount of allocated RAM. To check any USB flash drive, you always need at least 512 MB in case of a beautiful multi-boot screensaver. 1024 is enough for any mode.
+* machine - a type of computer. Either leave it as it is, or remove it.
+* device - connect the specified device to the machine, you need to specify the driver and its options. In this case, the memory management unit for I/O operations.
+* VGA graphics card. In this case, virtual.
+* the device connects the network card for the 2nd time.
+* netdev - determines who has access to this network card, as well as its unique identifier.
+* download - allows you to configure the download order. In this case, it adds access to the device boot menu, which can be called with standard keys. On PCs and laptops, they can be different: F2, F10 or F12.
+* L - Install the directory for BIOS, VGA BIOS and key cards.
+* disk - the same **OVMF_CODE-x64.fd** file is connected here. After fishing ** file =** it is necessary to ukzaat the full path to this downloaded file. **UEFI emulation won't work without it!**
+* hda - connect the disk.
+
+**Pay attention** to the last point - **"-hda \\.\PhysicalDrive1"**. Remember in the previous screenshot we realized that we need to connect ** Disk 1**. **Physical drive** this is the disk that needs to be connected. Accordingly **1** this is his number.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-236.png ">
+
+If you remove 2 lines - **-L** and **-drive ...OVMF_CODE...**, then it will be possible to check the flash drive in **BIOS** mode. 
+
+``` cmd
+@cd/d "%~dp0"
+@echo is off
+SET PATH=C:\Qemu\;%way%
+qemu-system-x86_64 ^
+-smp cores=1 ^
+-m 1024 ^
+-q35 car ^
+-intel-iommu device ^
+-vga virtio ^
+-device e1000,netdev=wan ^
+-user netdev,id=wan ^
+-boot menu =enabled ^
+- hda\\.\Physical drive1
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-238.png ">
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
+### <a name="EngWriteLinux">In Linux.</a>
+
+* The OS image itself is **Archlinux**. 
+	+ You can download from [of. site](https://archlinux.org/download /) of the *Downloads section.
+	+ I prefer to download from [Yandex Repository Mirror](https://mirror .yandex.ru/archlinux/iso/). **Please note** that there are additional folders by year and month. Go to the latest one, i.e. the newest one.
+
+Next, you need to install some list of packages. In particular, a virtual machine **Qemu** is needed, as well as in ** Windows** to check the flash drive after writing the system disk image to it, as well as the emulator **UEFI Bios Utility **. All other utilities should be built into any **Linux** by default.
+
+In **Arch**-based systems (For example, Manjaro, Arcolinux), the installation is performed as follows:
+
+``` bash
+$ sudo pacman -S qemu qemu-img qemu-base qemu-desktop qemu-tools qemu-ui-gtk edk2-ovmf qemu-full --noconfirm
+```
+
+Many professionals might notice that the **qemu** package is a group of virtual machine packages. However, it does not include the usual **GTK** interface for displaying work - **qemu-ui-gtk**, i.e. the display of the operation of the virtual machine itself as such.  Plus, you haven't installed the **edk2-ovmf** package to access the **UEFI Bios Utility** emulation microcode yet.
+
+Also **qemu-full** includes all the packages in front of it.
+
+However, the thing is that in recent years, all packages in Linux systems are constantly being discretized, i.e. cut down and divided into a package and a library to a package. Therefore, you cannot be sure that by installing only **qemu-full** you will also install the familiar **GTK** interface for working with a virtual machine. Otherwise, you risk getting a remote display on a certain access port instead of running a virtual machine.
+
+I was tormented with this remote display for half a day until I realized that there was not enough one single package to run the **GTK** interface.
+
+**It is better to just install the entire list of packages listed and do not suffer.**
+
+Next, you need to determine which device the USB flash drive is connected to:
+
+```
+$ lsblk
+$ fdisk -l
+```
+
+Where, 
+
+* lsblk - display all block devices.
+* fdisk - display all disks with partition tables.
+
+I have a flash drive on **16 GB - Silicon Power**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-239.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-240.png">
+
+And here we see that this is a block device - **sdc**, because I have 2 disks - one solid-state drive with all OS (I know it's bad, but it works much faster), another hard disk connected via a sled in a laptop instead of a DVD drive as an additional volume for data storage.
+
+Block devices are designated without letters. Sections of block devices are already indicated by numbers. When it comes to writing a bootloader or an image to a device, the same name found without numbers is used.
+
+Before naming the block device, it is necessary to add **«/dev/»**, i.e. in this example - «/dev/sdc».
+
+Now let's determine where to put on the disk image. For my convenience, I will re-launch the console while in the downloads folder by request.
+
+`$ls' - display information about files.
+
+Now you can burn the disk image to a USB flash drive.
+
+```
+dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sync
+```
+
+**of=/dev/sdc** - you may have another block device. 
+
+After recording, you can check how 2 partitions were automatically created on the flash drive - for BIOS and UEFI modes.
+
+`$ lsblk`
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-241.png">
+
+To check the recorded flash drive using a virtual machine **Qemu** create a file with any name, for example - **«qemu.sh»** and put the following contents in it to start the virtual machine:
+
+``` bash
+#!/bin/bash
+
+qemu-system-x86_64 \
+-enable-kvm \
+-cpu host \
+-smp cores=1 \
+-m 1048 \
+-machine q35 \
+-device intel-iommu \
+-vga virtio \
+-device e1000,netdev=wan \
+-netdev user,id=wan \
+-boot menu=on \
+-L . \
+-drive file=/usr/share/ovmf/x64/OVMF_CODE.fd,if=pflash,format=raw,unit=0,readonly=on \
+-hda /dev/sdc
+```
+
+Let's explain some of the points. The rest are explained in the section ["in Windows"](#WriteImage).
+
+* enable-kvm - enable full virtualization of KVM (Kernel Virtual Machine) to speed up the virtual machine, if supported. If it is not supported, just remove this line.
+* cpu - processor. In this case, duplicate the host parameters.
+* hda - devices are indicated here in a slightly different way - in the way described above.
+
+Now you need to make the file executable, and then run it. Launch the console from the folder where you created **"qemu.sh "** file.
+
+``` bash
+$ ls
+$ chmod +x ./qemu.sh
+$ ./qemu.sh
+```
+
+Or you can immediately run the file with the following command: `$sh./qemu.sh `
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-243.png">
+
+Now we will also remove 2 lines - **-L** and **-drive...OVMF_CODE...** so that you can check the flash drive in **BIOS** mode. 
+
+``` bash
+#!/bin/bash
+
+qemu-system-x86_64 \
+-enable-kvm \
+-cpu host \
+-smp cores=1 \
+-m 1048 \
+-machine q35 \
+-device intel-iommu \
+-vga virtio \
+-device e1000,netdev=wan \
+-netdev user,id=wan \
+-boot menu=on \
+-hda /dev/sdc
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-245.png">
 
 ---
 
