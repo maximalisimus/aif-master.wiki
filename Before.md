@@ -14,6 +14,8 @@
 1. [Введение.](#Start)
 2. [Что такое BIOS и UEFI? В чём разница? Почему это важно знать?](#BiosUEFI)
 3. [Запись образа диска Archlinux на флешку (в Linux, в Windows).](#WriteImage)
+	* [В Windows](#WriteWindows)
+	* [В Linux](#WriteLinux)
 4. [BIOS и меню запуска ПК.](#BIOSMenu)
 5. [Как проверить какой режим запущен (в Linux, в Windows) ?](#UEFI)
 6. [Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).](#PartedBoot)
@@ -163,7 +165,7 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 
 ## <a name="WriteImage">Запись образа диска Archlinux на флешку (в Linux, в Windows).</a>
 
-### Windows.
+### <a name="WriteWindows">В Windows.</a>
 
 Находясь в Windows - первым делом нам понадобится скачать несколько дополнительных утилит. 
 
@@ -292,7 +294,7 @@ qemu-system-x86_64 ^
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-238.png">
 
-### Linux.
+### <a name="WriteLinux">В Linux.</a>
 
 
 
