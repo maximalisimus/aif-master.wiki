@@ -294,6 +294,12 @@ qemu-system-x86_64 ^
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-238.png">
 
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
 ### <a name="WriteLinux">В Linux.</a>
 
 
