@@ -326,7 +326,7 @@ $ sudo pacman -S qemu qemu-img qemu-base qemu-desktop qemu-tools qemu-ui-gtk edk
 
 Далее необходимо определится к какому устройству подключена флешка:
 
-```
+``` bash
 $ lsblk
 $ fdisk -l
 ```
@@ -354,8 +354,8 @@ $ fdisk -l
 
 Теперь можно записать образ диска на флешку.
 
-```
-dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sync
+``` bash
+$ dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sync
 ```
 
 **of=/dev/sdc** - у вас может быть другое блочное устройство. 
@@ -368,7 +368,7 @@ dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sy
 
 Для проверки записанной флешки с помощью виртуальной машины **Qemu** создайте файл с любым наименованием, например - **«qemu.sh»** и поместите в него следующее содержимое для запуска виртуальной машины:
 
-```
+``` bash
 #!/bin/bash
 
 qemu-system-x86_64 \
@@ -395,7 +395,7 @@ qemu-system-x86_64 \
 
 Теперь необходимо сделать файл испольняемым, а затем запустить его. Запустите консоль из папки в которой вы создали **«qemu.sh»** файл.
 
-```
+``` bash
 $ ls
 $ chmod +x ./qemu.sh
 $ ./qemu.sh
@@ -407,7 +407,7 @@ $ ./qemu.sh
 
 Теперь также уберем 2 строки - **-L** и **-drive ...OVMF_CODE...**, чтобы можно было проверить флешку в режиме **BIOS**. 
 
-```
+``` bash
 #!/bin/bash
 
 qemu-system-x86_64 \
@@ -795,7 +795,7 @@ I was tormented with this remote display for half a day until I realized that th
 
 Next, you need to determine which device the USB flash drive is connected to:
 
-```
+``` bash
 $ lsblk
 $ fdisk -l
 ```
@@ -823,7 +823,7 @@ Now let's determine where we have the disk image. For my convenience, I will res
 
 Now you can burn the disk image to a USB flash drive.
 
-```
+``` bash
 dd bs=4M if=archlinux-2022.11.01-x86_64.iso of=/dev/sdc status=progress oflag=sync
 ```
 
