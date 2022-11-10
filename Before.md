@@ -671,7 +671,7 @@ Press **START**.
 
 **In the next window, you must select * Recording in DD-image mode*, otherwise you risk not starting the system in any of the modes in principle.**
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-229.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-229.png">
 
 Then confirm that you want to burn this image to the selected flash card.
 
