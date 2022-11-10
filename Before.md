@@ -17,7 +17,7 @@
 4. [BIOS и меню запуска ПК.](#BIOSMenu)
 5. [Как проверить какой режим запущен (в Linux, в Windows) ?](#UEFI)
 6. [Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).](#PartedBoot)
-7. [Разметка дисков остальных разделов в MBR и UEFI.](#PartedElse)
+7. [Рекомендации по разметке остальных разделов в MBR и UEFI.](#PartedElse)
 
 ---
 
@@ -183,7 +183,7 @@ BIOS выполняет проверку системы, определение 
 
 ---
 
-## <a name="PartedElse">Разметка дисков остальных разделов в MBR и UEFI.</a>
+## <a name="PartedElse">Рекомендации по разметке остальных разделов в MBR и UEFI.</a>
 
 
 
@@ -375,7 +375,7 @@ In simpler words, when we talk about booting the system in one mode or another, 
 
 ---
 
-## <a name="engPartedElse">Partitioning of disks of other partitions in MBR and UEFI.</a>
+## <a name="engPartedElse">Recommendations for marking up the remaining partitions in MBR and UEFI.</a>
 
 
 
