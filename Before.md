@@ -348,7 +348,7 @@ $ fdisk -l
 
 Перед наименованием блочного устройство обязательно надо дописать **«/dev/»**, т.е. в для данного примера - «/dev/sdc».
 
-Теперь определимся где у на образ диска. Я для своего удобства пере-запущу консоль находясь в папке загрузок по умоланию.
+Теперь определимся где у нас образ диска. Я для своего удобства пере-запущу консоль находясь в папке загрузок по умоланию.
 
 `$ ls` - отобразить информацию о файлах.
 
@@ -817,7 +817,7 @@ Block devices are designated without letters. Sections of block devices are alre
 
 Before naming the block device, it is necessary to add **«/dev/»**, i.e. in this example - «/dev/sdc».
 
-Now let's determine where to put on the disk image. For my convenience, I will re-launch the console while in the downloads folder by request.
+Now let's determine where we have the disk image. For my convenience, I will restart the console while in the default downloads folder.
 
 `$ls' - display information about files.
 
