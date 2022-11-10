@@ -665,17 +665,17 @@ Run *Rufus* and set the following parameters:
 9. Create an extended label and device icon;
 10. 1 pass.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-228.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-228.png">
 
 Press **START**. 
 
-** In the next window, you must select * Recording in DD-image mode*, otherwise you risk not starting the system in any of the modes in principle.**
+**In the next window, you must select * Recording in DD-image mode*, otherwise you risk not starting the system in any of the modes in principle.**
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-229.png ">
 
 Then confirm that you want to burn this image to the selected flash card.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-230.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-230.png">
 
 As soon as the recording is over, we will install the camera and check the flash card for multiloading. 
 
@@ -685,7 +685,7 @@ During installation, the location of the installation directory should not conta
 
 If you have already installed it, it's okay - delete and install it again. Only now create a directory along the path in advance, for example **C:\Qemu \\**. This will be quite enough.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-231.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-231.png">
 
 Next, we need to understand which disk should be connected to the virtual machine **Qemu**. Traditionally, when writing disk images to a flash card or CD, there should be one USB flash drive in the PC. However, most often you, like many others, can have several flash cards inserted into your PC. For example, you forgot to extract one of them, and now you don't want to extract everything in a row in order to understand which one you need to connect to a virtual machine for verification.
 
@@ -695,7 +695,7 @@ It's okay - press hot keys on the keyboard: **Win + R**, then enter the followin
 compmgmt.msc
 ```
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-232.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-232.png">
 
 For example, I specifically inserted an additional USB flash drive. I have it on 64 GB, but over time it will be displayed as 57 GB. It's time to replace it, it's a pity. So, in this case, we see that it is necessary to connect ** Disk 1 **.
 
@@ -741,7 +741,7 @@ Now it is necessary to make some explanations.
 
 **Pay attention** to the last point - **"-hda \\.\PhysicalDrive1"**. Remember in the previous screenshot we realized that we need to connect ** Disk 1**. **Physical drive** this is the disk that needs to be connected. Accordingly **1** this is his number.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-236.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-236.png">
 
 If you remove 2 lines - **-L** and **-drive ...OVMF_CODE...**, then it will be possible to check the flash drive in **BIOS** mode. 
 
@@ -761,7 +761,7 @@ qemu-system-x86_64 ^
 - hda\\.\Physical drive1
 ```
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-238.png ">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-238.png">
 
 ---
 
