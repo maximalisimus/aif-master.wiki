@@ -79,7 +79,7 @@ BIOS используется загрузки ОС, проверки работ
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/phoenix.png">
 
-На каждой модели ПК будет свой UEFI интерфейс и утилита **«EFI Bios Utility»** будет выглядеть по разному в зависимости от производителя. У Asus она может быть примерно такая:
+На каждой модели ПК будет свой **EFI** интерфейс и утилита **«EFI Bios Utility»** будет выглядеть по разному в зависимости от производителя. У **Asus** интерфейс может выглядеть примерно так:
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/uefi.png">
 
@@ -289,7 +289,7 @@ The old archaic **"BIOS"** may look like this:
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/phoenix.png">
 
-Each PC model will have its own UEFI interface and the utility **"EFI Bios Utility"** will look different depending on the manufacturer. For Asus, it can be something like this:
+Each PC model will have its own **EFI** interface and utility **"EFI Bios Utility"** will look different depending on the manufacturer. The **Asus** interface may look something like this:
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/uefi.png">
 
