@@ -819,7 +819,7 @@ Before naming the block device, it is necessary to add **«/dev/»**, i.e. in th
 
 Now let's determine where we have the disk image. For my convenience, I will restart the console while in the default downloads folder.
 
-`$ls' - display information about files.
+`$ls` - display information about files.
 
 Now you can burn the disk image to a USB flash drive.
 
