@@ -442,11 +442,11 @@ qemu-system-x86_64 \
 
 Вроде такой картинки, без каких либо картинок.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/PhonixStart.png" width="600">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/PhonixStart.png" width="800">
 
 Или такой, с любой картинкой производителя и похожими надписями в самом низу.
 
-<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Asrock.png" width="600">
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Asrock.png" width="800">
 
 
 
