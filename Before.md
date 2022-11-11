@@ -183,6 +183,8 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 		- [OVMF_CODE-x86](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x86.fd) для эмуляции 32-битного UEFI.
 		- [OVMF_CODE-x64](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x64.fd) для эмуляции 64-битного UEFI.
 
+Дело в том, что в **«Rufus»** встроена утилита **«DD»**. Отдельно одна эта утилита для **Windows** толком не работает. По крайней мере мне так и не удалось заставить её работать. Конкретно записывать скачанный **«ISO»** образ системы **Archlinux** на флешку.
+
 Запускаем *Rufus* и выставляем следующие параметры:
 
 1. Устройство - нужная флеш карта;
@@ -651,6 +653,8 @@ Being in Windows - the first thing we need to download a few additional utilitie
 	+ To check the flash drive in **UEFI** mode, 2 additional files are needed for software emulation ** UEFI Bios utility **.
 		- [OVMF_CODE-x86](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x86.fd) to emulate 32-bit UEFI.
 		- [OVMF_CODE-x64](https://github.com/maximalisimus/qemu-notes/blob/main/Qemu-edk2/OVMF_CODE-x64.fd) to emulate 64-bit UEFI.
+
+The fact is that the **«Rufus»** has a built-in utility **«DD»**. Separately, this one utility for **Windows** does not really work. At least I never managed to make it work. Specifically record the downloaded **«ISO»** system image **Archlinux** on a USB flash drive.
 
 Run *Rufus* and set the following parameters:
 
