@@ -468,7 +468,73 @@ qemu-system-x86_64 \
 
 ## <a name="UEFI">Как проверить какой режим запущен (в Linux, в Windows) ?</a>
 
+Для систем под **Windows** нам понадобится одна дополнительная самодельная утилита. Нам потребуются 2 файла - BAT и сама утилита. 
 
+**BAT** файл можете создать самостоятельно. Пусть будет, например, **«cmd.bat»**.
+
+``` cmd
+@cd/d "%~dp0"
+@echo off
+SET PATH=%CD%\;%PATH%
+cmd.exe
+```
+
+Или же можете скачать это файл [отсюда](https://github.com/maximalisimus/Archivers-Configs-Linux/releases/download/v1.0/cmd.bat).
+
+Далее нужна самодельная утилита.
+
+Вот исходный код этой утилиты.
+
+``` cpp
+#include <windows.h>
+#include <stdio.h>
+
+
+int main(int argc, char* argv[])
+{
+	GetFirmwareEnvironmentVariableA("","{00000000-0000-0000-0000-000000000000}",NULL,0);
+	if (GetLastError() == ERROR_INVALID_FUNCTION) { // This.. is.. LEGACY BIOOOOOOOOS....
+		printf("Legacy");
+		return 1;
+	} else {
+		printf("UEFI");
+		return 0;
+	}
+	return 0;
+}
+```
+
+Для компиляции понадобится только **MinGW**. Или же вы можете [скачать уже готовый исполняемый exe-файл](https://github.com/maximalisimus/Archivers-Configs-Linux/releases/download/v1.0/detect-x86.exe).
+
+Использование утилиты консольное, т.е. через командную строку. И выглядит следующим образом. Запустите только что созданный **«cmd.bat»** файл и введите название утилиты **«detect-x86.exe»**.
+
+А далее вы увидите результат. Если у вас **BIOS** - то ниже увидите строку **«Legasy»**. А если **UEFI**, то строку - **«UEFI»**.
+
+Вот пример запуска утилиты в **Windows 7**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Win-7-On-Bios.png">
+
+А так будет выглядеть результат работы утилиты при запуске в **Windows 10**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Win-10-On-UEFI.png">
+
+Для любых **Linux** систем нам вообще ничего кроме консоли не понадобится.
+
+Всё что нам нужно сделать - это открыть консоль и проверить наличие одной единственной директории по пути **«/sys/firmware/efi»**.
+
+Сделать это можно, например так. Если увидите всё что угодно кроме нуля - у вас **UEFI**, иначе **BIOS**.
+
+```
+$ find /sys/firmware/ -type d -iname "efi" | wc -l
+```
+
+Вот так выглядит проверка в **BIOS**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Linux-On-Bios.png">
+
+А вот выглядит проверка в **UEFI**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Linux-On-UEFI.png">
 
 ---
 
@@ -961,7 +1027,73 @@ When we get to this menu, we can see our flash drive there and specifically set 
 
 ## <a name="EngUEFI">How to check which mode is running (on Linux, on Windows)?</a>
 
+For systems under **Windows** we will need one additional homemade utility. We will need 2 files - BAT and the utility itself. 
 
+**BAT** file can be created by yourself. Let it be, for example, **«cmd.bat»**.
+
+``` cmd
+@cd/d "%~dp0"
+@echo off
+SET PATH=%CD%\;%PATH%
+cmd.exe
+```
+
+Or you can download this file [from here](https://github.com/maximalisimus/Archivers-Configs-Linux/releases/download/v1.0/cmd.bat).
+
+Next, you need a homemade utility.
+
+Here is the source code of this utility.
+
+``` cpp
+#include <windows.h>
+#include <stdio.h>
+
+
+int main(int argc, char* argv[])
+{
+	GetFirmwareEnvironmentVariableA("","{00000000-0000-0000-0000-000000000000}",NULL,0);
+	if (GetLastError() == ERROR_INVALID_FUNCTION) { // This.. is.. LEGACY BIOOOOOOOOS....
+		printf("Legacy");
+		return 1;
+	} else {
+		printf("UEFI");
+		return 0;
+	}
+	return 0;
+}
+```
+
+To compile, you will only need **MinGW**. Or you can [download a ready-made executable exe-файл](https://github.com/maximalisimus/Archivers-Configs-Linux/releases/download/v1.0/detect-x86.exe).
+
+Using the utility is console-based, i.e. via the command line. And it looks like this. Run the newly created **«cmd.bat»** file and enter the name of the utility **«detect-x86.exe»**.
+
+And then you will see the result. If you have **BIOS**, then you will see the line **«Legacy»** below. And if **UEFI**, then the string is **«UEFI»**.
+
+Here is an example of running the utility in **Windows 7**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Win-7-On-Bios.png">
+
+And this is how the result of the utility will look when running in **Windows 10**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Win-10-On-UEFI.png">
+
+For any **Linux** systems, we don't need anything at all except the console.
+
+All we need to do is open the console and check for a single directory along the path **«/sys/firmware/efi»**.
+
+You can do this, for example, like this. If you see anything but zero, you have **UEFI**, otherwise **BIOS**.
+
+``` bash
+$ find /sys/firmware/ -type d -iname "efi" | wc -l
+```
+
+This is what the check in **BIOS** looks like.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Linux-On-Bios.png">
+
+And here is the check in **UEFI**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Linux-On-UEFI.png">
 
 ---
 
