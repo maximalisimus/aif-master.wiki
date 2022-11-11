@@ -929,7 +929,29 @@ qemu-system-x86_64 \
 
 ## <a name="EngBIOSMenu">BIOS and PC startup menu.</a>
 
+As soon as you have inserted a flash drive with the image recorded on it, before starting the PC, you need to understand that you will not just start from this flash drive. You need to go either to the BIOS (if you have a BIOS or Phoenix BIOS), or to the UEFI settings of the PC and set the boot priority so that the first boot is from a USB flash drive or CD, and only then from the hard disk. Otherwise, you will not start from a USB flash drive.
 
+You can enter **BIOS** or **UEFI** either by pressing **«F2»** if you have a laptop, or by pressing **«Tab»** + **«Del»** when you have already seen the very first picture on the screen with some inscriptions. ** It is at this moment that it is necessary to ** take turns ** to press the specified keys **. It is even better to do it several times so as not to make a 100% mistake and get into the **BIOS / UEFI** PC settings menu. Believe me, it won't get any worse.
+
+It looks like such a picture, without any pictures with the inscriptions **POST** checking the operation of PC equipment.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/PhonixStart.png" width="800">
+
+Or such, with any picture of the manufacturer and the inscriptions **POST** of PC hardware checks at the very bottom.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Asrock.png" width="800">
+
+Next, you need to set the download priority so that the flash card becomes the first. My laptop supports **UEFI**, however, I prefer **BIOS** boot mode. Therefore, I set the boot priority in the **«BIOS»** mode, it is also referred to as **«Legacy»**, including the lines **«Boot Mode»** and **«Boot Priority»**, if any. Otherwise, I just choose 1 of the two options of my flash drive, where there is no inscription **«EFI»** or **«UEFI»**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Setup-Utility.jpg" width="800">
+
+Here, immediately when starting the PC (when you saw with or without a picture **POST** inscriptions of hardware checks), instead of entering **BIOS / UEFI**, you can press 2 other keys - **«F10»** and /or **«F12»** to get into the so-called system boot menu.
+
+This is a menu that may or may not be supported by your motherboard. Therefore, we first set the priority of loading systems. Just in case there is no such menu. Laptops always have it.
+
+When we get to this menu, we can see our flash drive there and specifically set **BIOS ** so that it downloads from this selected device, regardless of the boot priority that we previously set in the settings.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Boot-Manager.jpg" width="800">
 
 ---
 
