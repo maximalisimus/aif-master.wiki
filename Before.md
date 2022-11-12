@@ -549,6 +549,7 @@ $ find /sys/firmware/ -type d -iname "efi" | wc -l
 1. [Что такое Linux ?](#HowLinux)
 2. [Что значит Ядро Linux ?](#LinuxHeaders)
 3. [Что такое загрузочный раздел и нужен ли он ?](#BootLoadPart)
+4. [Файловые системы загрузочных разделов.](#FileSystemBoot)
 
 ### <a name="HowLinux">Что такое Linux ?</a>
 
@@ -597,7 +598,11 @@ Windows 7, 8 и 10 создают раздел «Зарезервировано 
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Boot-Manager.jpg" width="800">
 
-Вот так выглядит примерная разметка диска в **BIOS** для 2 ОС - *Windows* и *Linux*.
+Вот так выглядит разметка диска в **BIOS** для 2 ОС - *Windows* и *Linux* в **Windows 7**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/diskpart.png">
+
+А вот так выглядит примерная разметка диска в **BIOS** для 2 ОС - *Windows* и *Linux* в **Archlinux**.
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-246.png">
 
@@ -608,13 +613,49 @@ Windows 7, 8 и 10 создают раздел «Зарезервировано 
 
 Итак, 100 МБ раздел, в данном случае с файловой системой **NTFS**, это как раз и есть тот самый раздел - **Зарезервировано системой** для **Windows**.
 
-Для **Linux** 5 раздел объемом 1ГБ имеет файловую систему **EXT** версии 4. Не смотря на то, что он находится в расширенном разделе он тоже является загрузочным. В этом разделе находится загрузочные данные уже для **Linux**-а.
+Для **Linux** 5 раздел объемом 1ГБ имеет файловую систему **EXT** версии 4. Не смотря на то, что он находится в расширенном разделе он тоже является загрузочным. В этом разделе находится загрузчик уже **Linux**-а, в данном случае **GRUB**.
 
-Загрузочный раздел обязательно нужен. Он развязывает вам руки. В случае проблем с самой ОС - вам не обязательно полностью переустанавливать ту или иную систему. Достаточно восстановить только системный раздел. Ну а т.к. загрузчик не тронут, то и переустанавливать или восстанавливать его не требуется и загрузка пройдёт в штатном режиме. В другом примере - в случае проблем с одним только загрузчиком без загрузочного раздела вам бы пришлось полностью переустанавливать систему. При наличии загрузочного раздела - вам нужно работать только с ним, не затрагивая вашу ОС.
+**GRUB** будет хорошо работать с **Linux**, **DOS**, **Windows** или **BSD**. Аббревиатура **GRUB** расшифровывается, как **GRand Unified Bootloader** (Главный унифицированный загрузчик).
 
-Теперь разберемся с файловыми системами загрузочных разделов разных режимов.
+**GRUB** является динамически конфигурируемым. Это означает, что пользователь может внести изменения в настройки *GRUB* во время загрузки. *GRUB* может быть запущен или установлен с любого устройства (гибкого диска - дискеты, жесткого диска, *CD- ROM* привода, *USB* диска или сетевого диска) и может загружать операционные системы из различных источников, включая сетевые диски. Также он может может распаковать образ операционной системы перед ее загрузкой.
 
+Когда компьютер загружается, **BIOS** передает управление первому загрузочному устройству, которое может быть жестким диском, дискетой, CD-ROM или другим устройством, распознаваемым **BIOS**. Первый сектор жесткого диска называется Master Boot Record (MBR)(Главная Загрузочная Запись) содержит небольшой фрагмент кода (446 байт), который называется основной загрузчик, и таблицу разделов (64 байта). Таблица разделов содержит описание первичных и дополнительных разделов жесткого диска.
 
+По умолчанию, код *MBR* просматривается на активном разделе и если он найден, то загружается в память его загрузочный сектор и ему передается управление.
+
+*GRUB* заменяет код *MBR* по умолчанию собственным кодом.
+
+При этом работа *GRUB* состоит из нескольких стадий.
+
+1. размещение в MBR. Из-за малого объема MBR размещается только ссылка для перехода к Стадии 2, которая содержит все требуемые данные.
+2. переход к конфигурационному файлу, который содержит все компоненты пользовательского интерфейса и настройки, необходимые для работы GRUB. Стадия 2 может находиться в любом месте на диске. Если в результате работы Стадии 2 не найдена конфигурационная таблица, GRUB прекратит процесс загрузки и предоставит пользователю возможность выбрать вручную загрузочную конфигурацию из командной строки.
+
+Структура *2 Стадии* позволяет *GRUB* иметь довольно большой объем (~20-30К). Поэтому *GRUB* достаточно сложный и хорошо конфигурируемый, по сравнению с большинством загрузчиков, которые более компактные и проще укладываются в ограничения для Таблицы Разделов.
+
+Загрузочный раздел обязательно нужен. Он развязывает вам руки. В случае проблем с самой ОС - вам не обязательно полностью переустанавливать ту или иную систему. Достаточно восстановить только системный раздел. Ну а т.к. загрузчик не тронут, то и переустанавливать или восстанавливать его не требуется и загрузка пройдёт в штатном режиме. В другом примере - в случае проблем с одним только загрузчиком без загрузочного раздела вам бы пришлось полностью переустанавливать систему. При наличии загрузочного раздела - вам нужно работать только с ним, не затрагивая вашу соновную ОС.
+
+### <a name="FileSystemBoot">Файловые системы загрузочных разделов.</a>
+
+В теории файловая система у загрузочного раздела по пути монтирования **/boot** должна совпадать с файловой системой основного системного (корневого) раздела. Однако, для этого раздела, кроме **EFI** раздела и **NTFS**, вы можете выбрать абсолютно любую файловую систему. 
+
+Для простоты загрузки ОС рекомендуется выбирать следующие ФС (далее файловые системы).
+
+* Для **Windows** систем - **NTFS** - автоматически без участия пользователя и возможности изменения.
+* **Для EFI раздела - СТРОГО FAT32 в любой ОС.**
+* Для **Linux** - **EXT2**.
+* У **MacOS** - **HFS+** - тоже автоматический формат без участия пользователя и возможности изменения.
+
+Вообще объема в **500 МБ** с головой хватит для любых загрузчиков - будь то **BIOS** или **UEFI**. Однако, дело в том, что в **Arch**-подобных системах есть возможность установить 2 разных версии ядра и обоими пользоваться, т.е. выбирать какое ядро загружать в загрузчике перед запуском ОС. 
+
+Т.е. помимо обычного ядра, можно установить ядро **LTS** с долговременной поддержкой. 
+
+**LTS** расшифровывается как *Long-Term Support* или длительный срок поддержки. Это значит, что приложение или операционная система будет получать обновления безопасности и иногда даже обновления функциональности в течение более длительного периода времени, чем обычно.
+
+**LTS** версии дистрибутивов и программ считаются очень стабильными, ведь они проходят тщательное тестирование перед выпуском. Важно отметить, что **LTS** версия не обязательно будет получать обновления функциональности, но вы получите обновления безопасности и исправления багов. 
+
+Такие системы чаще всего используют для старых ПК, где важна стабильность как таковая, а также в ядре всё ещё включены драйвера для старого оборудования, чтобы модули для такого оборудования не приходилось устанавливать отдельно и вручную.
+
+Поэтому, по крайней мере я, объем любого загрузочного раздела ставлю минимум  - 1 ГБ.
 
 ---
 
@@ -1173,7 +1214,110 @@ And here is the check in **UEFI**.
 
 ## <a name="EngPartedBoot">Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).</a>
 
+To begin with, let's define a few concepts with you:
 
+1. [What is Linux?](#EngHowLinux)
+2. [What does the Linux Kernel mean?](#EngLinuxHeaders)
+3. [What is a boot partition and is it needed?](#EngBootLoadPart)
+4. [Boot partition file systems.](#EngFileSystemBoot)
+
+### <a name="EngHowLinux">What is Linux ?</a>
+
+**Linux (Linux)** is a family of **Unix-like** operating systems (OS) based on the Linux kernel.
+**Unix-like OS** are free/open operating systems that were created under the influence of Unix.
+There are no exact standards for defining this term, so different points of view are allowed about whether a certain product can be considered Unix-like or not.
+
+### <a name="EngLinuxHeaders">What does the Linux Kernel mean ?</a>
+
+**The Linux kernel** is the operating system kernel, which is the basis of the Linux family of operating systems.
+In fact, Linux is two things at the same time:
+
+1. The name of the operating system kernel (that is, the central module that is responsible for the basic capabilities of the system).
+2. The name of the family of operating systems, which, according to various estimates, includes more than 300 operating systems for various tasks.
+
+There is no separate operating system called Linux, but if you know the principles of one system, then you can easily figure out any other.
+
+### <a name="EngBootLoadPart">What is a boot partition and is it needed?</a>
+
+The boot partition is the main partition containing the bootloader, the piece of software responsible for loading the operating system.
+
+Only the primary partition can be active. Only one partition can be active on one physical disk. If multiple hard drives are installed on the computer, each of them may have an active partition. However, to start the computer, the active partition on the first hard disk is used, which the BIOS will detect.
+
+The active partition is the disk partition from which the system can boot.
+
+**Why do I need to make the disk active?**
+
+The active partition is used to host the operating system loader. If the bootloader partition is no longer active, the operating system will not be able to boot. Only the main section can be active. An additional partition or logical disk cannot be active.
+
+Windows 7, 8 and 10 create a "System Reserved" partition when you install them. Windows does not assign a letter to this section, so it is usually not visible in Explorer. But if you were running "Partition Management" or a similar utility, you probably noticed this section. Why does the system need it?
+
+The "Reserved by the system" section performs two functions.
+
+1. First, it contains the manager and system boot data. It is from here that the system starts loading.
+2. Secondly, here are the files used by the system utility for BitLocker encryption. This is necessary to boot the system if you decide to encrypt the system partition.
+
+The System Reserved partition occupies 100 MB of space in Windows 7, 350 MB in Windows 8 and 500 MB in Windows 10. Usually, the partition is automatically created at the beginning of the system installation and is located in front of the main system partition.
+
+The system partition is marked as **active**, the download starts from it. It also contains the **boot** directory containing **Boot Configuration Data (BCD)**. The **BCD** stores the location of **Windows Boot Manager (bootmgr)**. By default, it is located on the same partition. Also in **BCD** is specified **Windows Boot Loader (winload.exe )**. By default, it is already on the system partition in **\Windows\System32**. In **UEFI** mode instead of **winload.exe ** specified **winload.efi**.
+
+Often in laptops you can still find a recovery partition. This section contains the system images from the manufacturer necessary to restore the system and return to factory settings. If you delete this partition, you will make it impossible to return to factory settings in the Windows Recovery environment or through recovery utilities from the manufacturer.
+
+Some laptop manufacturers, such as HP and ASUS, create another additional partition on their disks. It may contain laptop drivers, additional software, firmware for updating the BIOS and other system data.
+
+Practically every OS has a boot partition in both modes - be it **BIOS** or **UEFI**. The only difference is that in the first case, when installing the 2nd and next OS, the primary loader ** MBR** will be rewritten each time to the loader of the newly installed OS, i.e. roughly speaking, links to the location of the boot instructions from where it is necessary to boot. In the case of **UEFI**, roughly speaking, new **".efi"** files with a microcode will be added to this section to load the newly installed OS. At the same time, the **UEFI Bios Utility** will already independently determine the primary bootloader and load it when the PC starts. If you have and call **Bios Boot Meneger** - **UEFI Bios Utility** will display all the boot loaders of this section for the user to select the desired one.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/Boot-Manager.jpg" width="800">
+
+This is how the disk layout looks in **BIOS** for 2 OS - *Windows* and *Linux* in **Windows 7**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/diskpart.png">
+
+And this is how the approximate disk layout looks in **BIOS** for 2 OS - *Windows* and *Linux* in **Archlinux**.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-246.png">
+
+The most important thing that we see here. We'll deal with file systems a little later.
+
+* **/dev/sda1** - 100 MB, bootable (i.e. active).
+* **/dev/sda5** - 1 GB, bootable.
+
+So, a 100 MB partition, in this case with the **NTFS** file system, this is exactly the same partition - **Reserved by the ** system for **Windows**.
+
+For **Linux** 5, the 1GB partition has the **EXT** version 4 file system. Despite the fact that it is located in the extended partition, it is also bootable. This section contains the bootloader already **Linux**-and, in this case **GRUB**.
+
+**GRUB** will work well with **Linux**, **DOS**, **Windows** or **BSD**. The abbreviation **GRUB** stands for **GRand Unified Bootloader** (Main Unified Bootloader).
+
+**GRUB** is dynamically configurable. This means that the user can make changes to the *GRUB* settings during the download. *GRUB* can be started or installed from any device (floppy disk, hard disk, *CD-ROM* drive, *USB* disk or network drive) and can boot operating systems from various sources, including network drives. He can also unpack the operating system image before downloading it.
+
+When the computer boots, **BIOS** transfers control to the first boot device, which can be a hard disk, floppy disk, CD-ROM or other device recognized by **BIOS**. The first sector of the hard disk is called Master Boot Record (MBR)(Main Boot Record) it contains a small piece of code (446 bytes), which is called the main loader, and a partition table (64 bytes). The partition table contains a description of the primary and secondary partitions of the hard disk.
+
+By default, the *MBR* code is viewed on the active partition and if it is found, its boot sector is loaded into memory and control is transferred to it.
+
+*GRUB* replaces the *MBR* code by default with its own code.
+
+At the same time, the work of *GRUB* consists of several stages.
+
+1. Placement in MBR. Due to the small size of the MBR, only a link is placed to go to Stage 2, which contains all the required data.
+2. Go to the configuration file, which contains all the user interface components and settings necessary for GRUB to work. Stage 2 can be located anywhere on the disk. If the configuration table is not found as a result of Stage 2, GRUB will stop the boot process and give the user the opportunity to manually select the boot configuration from the command line.
+
+The structure of *2 Stages* allows *GRUB* to have a fairly large volume (~20-30K). Therefore, *GRUB* is quite complex and well configurable, compared to most boot loaders, which are more compact and easier to fit into the restrictions for the Partition Table.
+
+A boot partition is required. He unties your hands. In case of problems with the OS itself, you do not have to completely reinstall this or that system. It is enough to restore only the system partition. Well, since the loader is not touched, then you do not need to reinstall or restore it and the download will take place in normal mode. In another example, in case of problems with only one bootloader without a boot partition, you would have to completely reinstall the system. If there is a boot partition, you need to work only with it, without affecting your sonova OS.
+
+### <a name="EngFileSystemBoot">Boot partition file systems.</a>
+
+In theory, the file system of the boot partition along the mount path **/boot** should coincide with the file system of the main system (root) partition. However, for this partition, except for the **EFI** partition and **NTFS**, you can choose absolutely any file system. 
+
+For ease of loading the OS, it is recommended to choose the following FS (hereinafter referred to as file systems).
+
+* For **Windows** systems - **NTFS** - automatically without user intervention and the possibility of modification.
+* **For EFI partition - STRICTLY FAT32 in any OS.**
+* For **Linux** - **EXT2**.
+***macOS** - **HFS+** is also an automatic format without user involvement and the possibility of change.
+
+In general, the volume of **500 MB ** is enough for any bootloader - be it **BIOS** or **UEFI**. However, the fact is that in **Arch**-like systems, it is possible to install 2 different kernel versions and use both, i.e. choose which kernel to load in the bootloader before starting the OS. 
+
+That is, in addition to the usual kernel, you can install the **LTS** kernel with long-term support. 
 
 ---
 
