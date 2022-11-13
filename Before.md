@@ -23,7 +23,7 @@
 
 ---
 
-## <a name="Start">Введение.</a>
+## <a name="Start">1. Введение.</a>
 
 Arch Linux отличается от других систем минимальным количеством предустановленного ПО и консольным интерфейсом. «Голый» дистрибутив упрощает создание собственных интерфейсов с «окнами» и подборкой программ, развертывание Nginx, SSH, PHP и Python-пакетов, KDE и многого другого.
 
@@ -43,7 +43,7 @@ Arch Linux отличается от других систем минималь�
 
 ---
 
-## <a name="BiosUEFI">Что такое BIOS и UEFI? В чём разница? Почему это важно знать?</a>
+## <a name="BiosUEFI">2. Что такое BIOS и UEFI? В чём разница? Почему это важно знать?</a>
 
 Обычно пользователи не задумываются об устройстве ПК или ноутбука, пока он не выйдет из строя. Про UEFI вообще мало кто слышал, а уж тем более чем он отличается от BIOS знают лишь избранные. Например, при слове «биос» некоторые пользователи смутно представляют себе архаичный синий интерфейс, который не поддерживает управление мышью.
 
@@ -163,7 +163,7 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 
 ---
 
-## <a name="WriteImage">Запись образа диска Archlinux на флешку (в Linux, в Windows).</a>
+## <a name="WriteImage">3. Запись образа диска Archlinux на флешку (в Linux, в Windows).</a>
 
 ### <a name="WriteWindows">В Windows.</a>
 
@@ -434,7 +434,7 @@ qemu-system-x86_64 \
 
 ---
 
-## <a name="BIOSMenu">BIOS и меню запуска ПК.</a>
+## <a name="BIOSMenu">4. BIOS и меню запуска ПК.</a>
 
 Как только вы вставили флешку с записанным на неё образом, перед тем как запускать ПК, надо понимать, что просто так вы не запуститесь с этой флешки. Надо зайти либо в BIOS (если у вас BIOS или Phoenix BIOS), либо в настройки UEFI ПК и выставить приоритет загрузки, чтобы первым была загрузка с флешки или компакт диска, и только потом с жесткого диска. Иначе вы не запуститесь с флешки.
 
@@ -466,7 +466,7 @@ qemu-system-x86_64 \
 
 ---
 
-## <a name="UEFI">Как проверить какой режим запущен (в Linux, в Windows) ?</a>
+## <a name="UEFI">5. Как проверить какой режим запущен (в Linux, в Windows) ?</a>
 
 Для систем под **Windows** нам понадобится одна дополнительная самодельная утилита. Нам потребуются 2 файла - BAT и сама утилита. 
 
@@ -542,7 +542,7 @@ $ find /sys/firmware/ -type d -iname "efi" | wc -l
 
 ---
 
-## <a name="PartedBoot">Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).</a>
+## <a name="PartedBoot">6. Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).</a>
 
 Для начала давайте с вами определимся с несколькими понятиями:
 
@@ -750,14 +750,14 @@ Windows 7, 8 и 10 создают раздел «Зарезервировано 
 
 ---
 
-## <a name="PartedElse">Рекомендации по разметке остальных разделов в MBR и UEFI.</a>
+## <a name="PartedElse">7. Рекомендации по разметке остальных разделов в MBR и UEFI.</a>
 
 **Здесь необходимо разобрать 2 важных вопроса без которых о любом адекватном Linux, включая отечественные, не может идти речь вообще.**
 
 1. [Файл подкачки.](#swappiness)
 2. [Остальные разделы.](#ElsePartition)
 
-### <a name="swappiness">Файл подкачки.</a>
+### <a name="swappiness">7.1. Файл подкачки.</a>
 
 В Linux существует множество различных типов памяти, и у каждого из этих типов есть свои свойства. Понимание их особенностей — ключ к пониманию, почему **swap** важен.
 
@@ -831,7 +831,7 @@ vm.swappiness=10
 
 2-4 Гб чаще всего будет вполне достаточно для большинства современных нужд и современного оборудования.
 
-### <a name="ElsePartition">Остальные разделы.</a>
+### <a name="ElsePartition">7.2 Остальные разделы.</a>
 
 Обычно в компьютере используется один жесткий диск, но для удобства все доступное пространство разделяется на разделы, в Windows они известны как диски, в Linux же их принято называть разделами. Чтобы операционная система знала сколько разделов есть на диске и их физические границы используется таблица разделов. Она может быть двух типов - GPT или MBR.
 
@@ -964,11 +964,11 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 4. [BIOS and PC startup menu.](#EngBIOSMenu)
 5. [How to check which mode is running (on Linux, on Windows)?](#EngUEFI)
 6. [Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).](#EngPartedBoot)
-7. [Partitioning of disks of other partitions in MBR and UEFI.](#engPartedElse)
+7. [Recommendations for marking up the remaining partitions in MBR and UEFI.](#engPartedElse)
 
 ---
 
-## <a name="EngStart">Introduction.</a>
+## <a name="EngStart">1. Introduction.</a>
 
 Arch Linux differs from other systems with a minimal amount of pre-installed software and a console interface. The "bare" distribution makes it easier to create your own interfaces with windows and a selection of programs, deploy Nginx, SSH, PHP and Python packages, KDE and much more.
 
@@ -988,7 +988,7 @@ This script also offers a simplified version of the pre-configuration and assemb
 
 ---
 
-## <a name="EngBiosUEFI">What is BIOS and UEFI? What's the difference? Why is it important to know?</a>
+## <a name="EngBiosUEFI">2. What is BIOS and UEFI? What's the difference? Why is it important to know?</a>
 
 Usually, users do not think about the device of a PC or laptop until it fails. Few people have heard about UEFI at all, and even more so, only a select few know how it differs from the BIOS. For example, when using the word "bios", some users vaguely imagine an archaic blue interface that does not support mouse control.
 
@@ -1106,7 +1106,7 @@ Otherwise, if you need to install **Linux** next to **Windows**, you can forget 
 
 ---
 
-## <a name="EngWriteImage">Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).</a>
+## <a name="EngWriteImage">3. Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).</a>
 
 ### <a name="EngWriteWindows">In Windows.</a>
 
@@ -1377,7 +1377,7 @@ qemu-system-x86_64 \
 
 ---
 
-## <a name="EngBIOSMenu">BIOS and PC startup menu.</a>
+## <a name="EngBIOSMenu">4. BIOS and PC startup menu.</a>
 
 As soon as you have inserted a flash drive with the image recorded on it, before starting the PC, you need to understand that you will not just start from this flash drive. You need to go either to the BIOS (if you have a BIOS or Phoenix BIOS), or to the UEFI settings of the PC and set the boot priority so that the first boot is from a USB flash drive or CD, and only then from the hard disk. Otherwise, you will not start from a USB flash drive.
 
@@ -1409,7 +1409,7 @@ When we get to this menu, we can see our flash drive there and specifically set 
 
 ---
 
-## <a name="EngUEFI">How to check which mode is running (on Linux, on Windows)?</a>
+## <a name="EngUEFI">5. How to check which mode is running (on Linux, on Windows)?</a>
 
 For systems under **Windows** we will need one additional homemade utility. We will need 2 files - BAT and the utility itself. 
 
@@ -1485,7 +1485,7 @@ And here is the check in **UEFI**.
 
 ---
 
-## <a name="EngPartedBoot">Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).</a>
+## <a name="EngPartedBoot">6. Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).</a>
 
 To begin with, let's define a few concepts with you:
 
@@ -1494,13 +1494,13 @@ To begin with, let's define a few concepts with you:
 3. [What is a boot partition and is it needed?](#EngBootLoadPart)
 4. [Boot partition file systems.](#EngFileSystemBoot)
 
-### <a name="EngHowLinux">What is Linux ?</a>
+### <a name="EngHowLinux">6.1. What is Linux ?</a>
 
 **Linux (Linux)** is a family of **Unix-like** operating systems (OS) based on the Linux kernel.
 **Unix-like OS** are free/open operating systems that were created under the influence of Unix.
 There are no exact standards for defining this term, so different points of view are allowed about whether a certain product can be considered Unix-like or not.
 
-### <a name="EngLinuxHeaders">What does the Linux Kernel mean ?</a>
+### <a name="EngLinuxHeaders">6.2. What does the Linux Kernel mean ?</a>
 
 **The Linux kernel** is the operating system kernel, which is the basis of the Linux family of operating systems.
 In fact, Linux is two things at the same time:
@@ -1597,7 +1597,7 @@ Linux can look like anything — depending on what you like. When you look at th
 
 Linux distributions look different depending on which window manager is there. You can do without it altogether and manage everything from the command line, as they do on servers.
 
-### <a name="EngBootLoadPart">What is a boot partition and is it needed?</a>
+### <a name="EngBootLoadPart">6.3. What is a boot partition and is it needed?</a>
 
 The boot partition is the main partition containing the bootloader, the piece of software responsible for loading the operating system.
 
@@ -1664,7 +1664,7 @@ The structure of *2 Stages* allows *GRUB* to have a fairly large volume (~20-30K
 
 A boot partition is required. He unties your hands. In case of problems with the OS itself, you do not have to completely reinstall this or that system. It is enough to restore only the system partition. Well, since the loader is not touched, then you do not need to reinstall or restore it and the download will take place in normal mode. In another example, in case of problems with only one bootloader without a boot partition, you would have to completely reinstall the system. If there is a boot partition, you need to work only with it, without affecting your sonova OS.
 
-### <a name="EngFileSystemBoot">Boot partition file systems.</a>
+### <a name="EngFileSystemBoot">6.4. Boot partition file systems.</a>
 
 In theory, the file system of the boot partition along the mount path **/boot** should coincide with the file system of the main system (root) partition. However, for this partition, except for the **EFI** partition and **NTFS**, you can choose absolutely any file system. 
 
@@ -1685,7 +1685,88 @@ That is, in addition to the usual kernel, you can install the **LTS** kernel wit
 
 ---
 
-## <a name="engPartedElse">Recommendations for marking up the remaining partitions in MBR and UEFI.</a>
+## <a name="engPartedElse">7. Recommendations for marking up the remaining partitions in MBR and UEFI.</a>
+
+**Here it is necessary to analyze 2 important issues without which any adequate Linux, including domestic ones, cannot be discussed at all.**
+
+1. [Swap file.](#Engswappiness)
+2. [Other sections.](#EngElsePartition)
+
+### <a name="Engswappiness">7.1. Swap file.</a>
+
+There are many different types of memory in Linux, and each of these types has its own properties. Understanding their features is the key to understanding why **swap** is important.
+
+Let's first remember what the swap file is for (**pagefile.sys **) in **Windows**.
+
+Actually, the swap file is a dedicated area on the disk, a kind of "extension" of the physical RAM of the computer.
+
+The operating system uses the swap file not only in case of lack of RAM, but also moves the currently unused program data there, so as not to keep all the information in RAM and free it for other needs. For example, files of running applications or processes that are temporarily inactive can be moved to a swap file.
+
+According to proponents of the theory of the deadly impact of the file **pagefile.sys ** on **SSD**, you just need to disconnect the swap file or move it to a regular disk.
+
+They argue for the active use of the swap file by the system and a limited number of overwriting cycles on the SSD disk.
+
+** I think the main argument of mom's experts, in the desire to extend the life of the SSD at any cost, is clear.**
+
+`As a rule, the same people with foam at the mouth prove the need to remove the battery from the laptop.`
+
+**The only thing I can agree with is that the operating time of any solid-state drive directly depends on the load (the number of rewrite cycles and working conditions). Here, as with rechargeable batteries — the more intensively used, the faster the resource will end.**
+
+Completely disabling the swap file, even when there is enough RAM on the computer, can lead to incomprehensible program failures, and the system itself may behave inappropriately. For this reason, disabling it is highly undesirable.
+
+In practice, reading from a file pagefile.sys prevails over the record by about 40 times, so you shouldn't worry too much. It would be more correct to take care of the balance of the hardware configuration of the computer, calculating it for specific tasks. SSD disk only partially compensates for the lack of RAM, speeding up the swap, and therefore the best solution would be to add physical memory. If you have an excess of memory, for example, it costs 64 GB, and you use 8 GB at most, then you really don't need a swap file, but then the question arises about the balance of the system.
+
+**Advice on transferring the swap file to a "normal" hard drive, I think even more pointless than disabling it completely. And why did you buy an SSD at all if you intentionally deprive yourself of the main advantage — the speed of the system? It's like buying a car and putting it in the garage to be better preserved.**
+
+Let's move on to **SWAP**.
+
+**Swap** is a fairly important part of a well—functioning system. Without it, it is more difficult to achieve reasonable memory management.
+
+**Swap** is needed not so much for urgent memory acquisition, but for smooth and efficient memory release. Using it as an "urgent memory" is generally very harmful.
+
+Disabling **swap** does not save from the problem of disk I/O — disk I/O simply moves from anonymous pages to file, i.e. the so-called physical **swapfile** is forcibly created in the root system partition. Not only can this be less efficient, but it also slows down the OS significantly by itself.
+
+When thinking about a particular type of memory, one of the main questions becomes the possibility of its release. "Release" means that the system can, without data loss, delete pages of this type from physical memory.
+
+* For some types of pages, this is very easy to do. 
+* For some types of pages, this is possible, but not easy.
+* And for some types of pages, this is not possible! For example, anonymous pages can exist only in memory and no other backup storage, so they need to be stored here (i.e. in RAM itself).
+
+**Swap** is primarily a mechanism for equal release, not for urgent "additional memory". Not **swap** slows down your application — the slowdown is due to the beginning of cumulative competition for memory.
+
+**Swap** is used to switch to hibernate **hibernate**.
+
+The swap file has parameters that tell the OS how often it needs to be used. This phenomenon is called "Swapping" and can have a value in the range of 0 - 100. If this value is closer to 100, the kernel will move more information to the swap partition to free up memory. With values closer to zero, the system will use paging only when absolutely necessary.
+
+This is the so-called **swappiness** parameter. By default, it is set to 60 in all **Linux**s.
+
+You can view it with the following command:
+
+``` bash
+$ cat /proc/sys/vm/swappiness
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/else-scr/swappiness.png">
+
+**It turns out that when the PC RAM consumption reaches 40%, the Linux kernel activates the use of swap. If you do not have a SWAP partition, then a physical file in the root of your system partition will be involved.**
+
+To fix this, it is enough to create a kernel configuration file along the path: **/etc/sysctl.d/00-sysctl.conf** with the following contents:
+
+```
+vm.swappiness=10
+```
+
+Where is the digit **10** - this is exactly the percentage of setting the parameter. In this example, when the RAM consumption reaches 90%, **Linux** activates the use of **swap**.
+
+**On servers, it is not recommended to set this parameter to less than 15, and preferably 25%.**
+
+More **swap** is almost always better than less. Recently, the behavior of **swapping**-and in the presence of a large **swap** space has been significantly improved.
+
+In general, on modern kernels it is normal to have a **swap** of several gigabytes in size. If disk space is limited, the answer really depends on the compromise you are willing to make and the specifics of the environment. Ideally, you should have enough **swap** so that the system functions optimally under normal and peak (memory-based) load. 
+
+2-4 GB will most often be quite enough for most modern needs and modern equipment.
+
+### <a name="EngElsePartition">7.2 Other sections.</a>
 
 Usually a computer uses one hard disk, but for convenience, all available space is divided into partitions, in Windows they are known as disks, in Linux they are commonly called partitions. In order for the operating system to know how many partitions there are on the disk and their physical boundaries, a partition table is used. It can be of two types - GPT or MBR.
 
@@ -1704,63 +1785,6 @@ Each Linux distribution allows you to use one of these file systems, each of the
 * **ReiserFS** - was developed much later, as an alternative to **ext3** with improved performance and advanced features. Another advantage is the ability to resize partitions on the fly. But the downside is some instability and the risk of data loss during a power outage. 
 * **XFS** is a high-performance file system. **XFS** is a journaled file system, however, unlike **ext**, only metadata changes are logged. It is used by default in Red Hat-based distributions. Among the disadvantages are the inability to reduce the size, the complexity of data recovery and the risk of losing files when writing if there is an unexpected power outage, since most of the data is in memory.
 * **Btrfs** or **B-Tree File System** is a completely new file system that focuses on fault tolerance, ease of administration and data recovery. The file system combines a lot of new interesting features, such as placement on multiple partitions, support for subtomes, resizing on the fly, creating snapshots, as well as high performance. Many users still (2022) are considered unstable. However, it is already used as the default filesystem in **openSUSE** and **SUSE Linux**.
-
-Other file systems such as **NTFS**, **FAT**, **HFS** can be used in **Linux**, but the root file system **linux** is not installed on them, because they are not intended for this.
-
-**What is mounting?**
-
-Disk partitions in Linux are connected to the system in a completely different way than in Windows. There is a root file system where all other partitions and devices that you will use are connected.
-
-Linux has a single root file system where all storage devices and other resources are connected. In fact, something similar happens in Windows, only all this is hidden from the user.
-
-In Windows, when we connect a flash card or a virtual disk, the devices are assigned a drive letter through which they become available for reading and writing. The mount directory in Windows will always be the same and unchanged. When in Windows we remove the USB flash drive or disconnect the virtual disk, the drive letter is deleted, i.e. the so-called unmounting of the device occurs.
-
-In fact, the mounted partition becomes part of the root file system and the system tries to make work with all partitions, regardless of their file systems, transparent. This means that if you mount a piece of RAM or a remote network folder, you will be able to work with it in the file manager in the same way as with a local disk.
-
-Mounting on Linux allows you to access the contents of the disk and organize the structure of the file system. With the help of mounting, you can also open a disk image for work (for example, created using the dd program), as well as open for access and editing a variety of file systems and disk images (for example, disk images of virtual machines); even remote network directories can be mounted, as a result of which they will become available as if files on any other local storage.
-
-For example, you want to mount a USB flash drive. You give the system a command to connect it to the folder "/run/media/user_name/uuid_flash/". 
-
-Moreover, unlike Windows, in Linux we can mount, so to speak, connect a USB flash drive to any folder at all (well, almost any ...). The main thing is to create such a directory along the path you need.
-
-The system will automatically detect the device's file system, and then, using the kernel drivers, connect it to the specified folder. Then you just have to work with this folder as with any other. You don't need to think about anything else. ** When you decide to remove the flash drive, it must be unmounted, i.e. how to extract it. In Linux, this is a mandatory process, otherwise you may lose all your flash card data!**
-
-Thus, it is important to understand that, for example, a boot partition in Linux will necessarily be mounted (connected) to the boot directory of your root system partition of the disk. 
-
-At the same time, in the **UEFI** mode, the efi partition of the same name will be mounted in the "/boot/efi" directory only after the boot partition is connected to the root one in the "/boot" directory. And nothing Else!
-
-Other partitions of your disk will also be connected. A directory is created for their use, and then a section is connected to the created directory.
-
-In theory, you can use any of the above file systems for each partition separately. However, in order for the system to be most stable, it is recommended to use the same file systems for all partitions, except for the **EFI** partition. Specifically for him only **FAT32**.
-
-**Let's move on to the recommendations.**
-
-The standard Linux disk layout uses four partitions, sometimes 3.
-
-The minimum option consists of 3 sections.
-
-* **/** - root, the main partition for the file system;
-* **/boot** - bootloader files;
-	- **/boot/efi** - the **efi** partition, in case of booting in **UEFI** mode, is mounted only after the boot partition **/boot**. The **BIOS** is not used and is not created at all.
-* **swap** - swap section.
-
-Well, then, if necessary, other sections can be created. Although, this is not necessary at all. Each folder can be either a regular folder without creating a section for it, or another section, i.e. a level of the usage hierarchy. Although not necessarily at all. For example, you can create a section for logs and logs - **/var/log**, but do not create a section **/var**. Thus, the section for logs and logs will be connected to the root system partition, and not after connecting the **/var** partition, but still necessarily along the path **/var/log**. I.e. the folder **var** and inside it **log** in the root partition **/** must still be created.
-
-Moving a directory to a separate partition allows you to select a different file system and mount parameters for it (connection parameters, i.e. additional connection options). In some cases, such as the multimedia section, it can be used in conjunction with other operating systems.
-
-You may well create a separate section for some data. Next, create a directory where you would like to mount this partition and connect it to this created folder. The file system and connection parameters will already be at your discretion.
-
-Next, let's look at the standard mount points for all **Linux** systems and what they can be used for. By default, if you do not create them, i.e. do not split the disk into these partitions, then all these directories will be created automatically during system installation inside the root system partition and used inside it after system startup.
-
-* **/home** - a section for the user's files, i.e. the place where all files from the Internet, flash drives and other places will fall.
-* **/opt** - Additional software, web server, websites.
-* **/usr** - Secondary hierarchy for user data; contains most of the user applications and utilities used in multiuser mode. It can be mounted over a read-only network and be shared across multiple machines. Most often, programs are installed here.
-* **/var** - Modifiable files, such as log files, temporary mail files, spooler files, mail server data...
-* **/var/log** - log files.
-* **/tmp** - temporary files.
-* **/var/cache** - Application cache data. Packages are downloaded here before they are installed into the system, and they are stored here for some time.
-
-Now we need to talk about the recommendations for the minimum volume of each partition and recommendations for using the file systems of each of them.
 
 ```
 tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
