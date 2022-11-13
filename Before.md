@@ -1687,7 +1687,84 @@ That is, in addition to the usual kernel, you can install the **LTS** kernel wit
 
 ## <a name="engPartedElse">Recommendations for marking up the remaining partitions in MBR and UEFI.</a>
 
+Usually a computer uses one hard disk, but for convenience, all available space is divided into partitions, in Windows they are known as disks, in Linux they are commonly called partitions. In order for the operating system to know how many partitions there are on the disk and their physical boundaries, a partition table is used. It can be of two types - GPT or MBR.
 
+In order to work with files and directories on each partition, a file system is needed. We could just write the contents of files to disk, but we still need to store folder data somewhere, file names, their size, address on the hard disk, access attributes. All this is handled by the file system.
+
+A lot depends on the file system, the speed of working with files, the speed of writing and even the size of files. The security of your files will also depend on the stability of the file system.
+
+Also, each file system has its own specific limitations.
+
+File systems in Linux are used not only to work with files on disk, but also to store data in RAM or access the kernel configuration while the system is running.
+
+Each Linux distribution allows you to use one of these file systems, each of them has its advantages and disadvantages. All of them are included in the kernel and can be used as a root file system.
+
+* **Ext2, Ext3, Ext4** or **Extended Filesystem** is a standard filesystem for Linux. It is the most stable of all existing ones, the codebase changes very rarely and this file system contains the most functions. It has made many improvements, including increasing the maximum partition size to one exabyte.
+* **JFS** or **Journaled File System** was developed at **IBM** for **AIX UNIX** and was used as an alternative for **ext** file systems. Now it is used where high stability and minimal resource consumption are needed. Just like ext, it is a journaled file system, but only metadata is stored in the log, which can lead to the use of old versions of files after failures.
+* **ReiserFS** - was developed much later, as an alternative to **ext3** with improved performance and advanced features. Another advantage is the ability to resize partitions on the fly. But the downside is some instability and the risk of data loss during a power outage. 
+* **XFS** is a high-performance file system. **XFS** is a journaled file system, however, unlike **ext**, only metadata changes are logged. It is used by default in Red Hat-based distributions. Among the disadvantages are the inability to reduce the size, the complexity of data recovery and the risk of losing files when writing if there is an unexpected power outage, since most of the data is in memory.
+* **Btrfs** or **B-Tree File System** is a completely new file system that focuses on fault tolerance, ease of administration and data recovery. The file system combines a lot of new interesting features, such as placement on multiple partitions, support for subtomes, resizing on the fly, creating snapshots, as well as high performance. Many users still (2022) are considered unstable. However, it is already used as the default filesystem in **openSUSE** and **SUSE Linux**.
+
+Other file systems such as **NTFS**, **FAT**, **HFS** can be used in **Linux**, but the root file system **linux** is not installed on them, because they are not intended for this.
+
+**What is mounting?**
+
+Disk partitions in Linux are connected to the system in a completely different way than in Windows. There is a root file system where all other partitions and devices that you will use are connected.
+
+Linux has a single root file system where all storage devices and other resources are connected. In fact, something similar happens in Windows, only all this is hidden from the user.
+
+In Windows, when we connect a flash card or a virtual disk, the devices are assigned a drive letter through which they become available for reading and writing. The mount directory in Windows will always be the same and unchanged. When in Windows we remove the USB flash drive or disconnect the virtual disk, the drive letter is deleted, i.e. the so-called unmounting of the device occurs.
+
+In fact, the mounted partition becomes part of the root file system and the system tries to make work with all partitions, regardless of their file systems, transparent. This means that if you mount a piece of RAM or a remote network folder, you will be able to work with it in the file manager in the same way as with a local disk.
+
+Mounting on Linux allows you to access the contents of the disk and organize the structure of the file system. With the help of mounting, you can also open a disk image for work (for example, created using the dd program), as well as open for access and editing a variety of file systems and disk images (for example, disk images of virtual machines); even remote network directories can be mounted, as a result of which they will become available as if files on any other local storage.
+
+For example, you want to mount a USB flash drive. You give the system a command to connect it to the folder "/run/media/user_name/uuid_flash/". 
+
+Moreover, unlike Windows, in Linux we can mount, so to speak, connect a USB flash drive to any folder at all (well, almost any ...). The main thing is to create such a directory along the path you need.
+
+The system will automatically detect the device's file system, and then, using the kernel drivers, connect it to the specified folder. Then you just have to work with this folder as with any other. You don't need to think about anything else. ** When you decide to remove the flash drive, it must be unmounted, i.e. how to extract it. In Linux, this is a mandatory process, otherwise you may lose all your flash card data!**
+
+Thus, it is important to understand that, for example, a boot partition in Linux will necessarily be mounted (connected) to the boot directory of your root system partition of the disk. 
+
+At the same time, in the **UEFI** mode, the efi partition of the same name will be mounted in the "/boot/efi" directory only after the boot partition is connected to the root one in the "/boot" directory. And nothing Else!
+
+Other partitions of your disk will also be connected. A directory is created for their use, and then a section is connected to the created directory.
+
+In theory, you can use any of the above file systems for each partition separately. However, in order for the system to be most stable, it is recommended to use the same file systems for all partitions, except for the **EFI** partition. Specifically for him only **FAT32**.
+
+**Let's move on to the recommendations.**
+
+The standard Linux disk layout uses four partitions, sometimes 3.
+
+The minimum option consists of 3 sections.
+
+* **/** - root, the main partition for the file system;
+* **/boot** - bootloader files;
+	- **/boot/efi** - the **efi** partition, in case of booting in **UEFI** mode, is mounted only after the boot partition **/boot**. The **BIOS** is not used and is not created at all.
+* **swap** - swap section.
+
+Well, then, if necessary, other sections can be created. Although, this is not necessary at all. Each folder can be either a regular folder without creating a section for it, or another section, i.e. a level of the usage hierarchy. Although not necessarily at all. For example, you can create a section for logs and logs - **/var/log**, but do not create a section **/var**. Thus, the section for logs and logs will be connected to the root system partition, and not after connecting the **/var** partition, but still necessarily along the path **/var/log**. I.e. the folder **var** and inside it **log** in the root partition **/** must still be created.
+
+Moving a directory to a separate partition allows you to select a different file system and mount parameters for it (connection parameters, i.e. additional connection options). In some cases, such as the multimedia section, it can be used in conjunction with other operating systems.
+
+You may well create a separate section for some data. Next, create a directory where you would like to mount this partition and connect it to this created folder. The file system and connection parameters will already be at your discretion.
+
+Next, let's look at the standard mount points for all **Linux** systems and what they can be used for. By default, if you do not create them, i.e. do not split the disk into these partitions, then all these directories will be created automatically during system installation inside the root system partition and used inside it after system startup.
+
+* **/home** - a section for the user's files, i.e. the place where all files from the Internet, flash drives and other places will fall.
+* **/opt** - Additional software, web server, websites.
+* **/usr** - Secondary hierarchy for user data; contains most of the user applications and utilities used in multiuser mode. It can be mounted over a read-only network and be shared across multiple machines. Most often, programs are installed here.
+* **/var** - Modifiable files, such as log files, temporary mail files, spooler files, mail server data...
+* **/var/log** - log files.
+* **/tmp** - temporary files.
+* **/var/cache** - Application cache data. Packages are downloaded here before they are installed into the system, and they are stored here for some time.
+
+Now we need to talk about the recommendations for the minimum volume of each partition and recommendations for using the file systems of each of them.
+
+```
+tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
+```
 
 ---
 
