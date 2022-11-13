@@ -14,12 +14,18 @@
 1. [Введение.](#Start)
 2. [Что такое BIOS и UEFI? В чём разница? Почему это важно знать?](#BiosUEFI)
 3. [Запись образа диска Archlinux на флешку (в Linux, в Windows).](#WriteImage)
-	* [В Windows](#WriteWindows)
-	* [В Linux](#WriteLinux)
+	1. [В Windows](#WriteWindows)
+	2. [В Linux](#WriteLinux)
 4. [BIOS и меню запуска ПК.](#BIOSMenu)
 5. [Как проверить какой режим запущен (в Linux, в Windows) ?](#UEFI)
 6. [Разметка дисков загрузочных разделов в MBR и UEFI (одна ОС, несколько ОС).](#PartedBoot)
+	1. [Что такое Linux ?](#HowLinux)
+	2. [Что значит Ядро Linux ?](#LinuxHeaders)
+	3. [Что такое загрузочный раздел и нужен ли он ?](#BootLoadPart)
+	4. [Файловые системы загрузочных разделов.](#FileSystemBoot)
 7. [Рекомендации по разметке остальных разделов в MBR и UEFI.](#PartedElse)
+	1. [Файл подкачки.](#swappiness)
+	2. [Остальные разделы.](#ElsePartition)
 
 ---
 
@@ -165,7 +171,7 @@ PBR (Partition Boot Record), так же называют volume boot record (VB
 
 ## <a name="WriteImage">3. Запись образа диска Archlinux на флешку (в Linux, в Windows).</a>
 
-### <a name="WriteWindows">В Windows.</a>
+### <a name="WriteWindows">3.1. В Windows.</a>
 
 Находясь в Windows - первым делом нам понадобится скачать несколько дополнительных утилит. 
 
@@ -302,7 +308,7 @@ qemu-system-x86_64 ^
 
 ---
 
-### <a name="WriteLinux">В Linux.</a>
+### <a name="WriteLinux">3.2. В Linux.</a>
 
 * Сам образ ОС - **Archlinux**. 
 	+ Скачать можно с [оф. сайта](https://archlinux.org/download/) раздела *Downloads.
@@ -959,12 +965,18 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 1. [Introduction.](#EngStart)
 2. [What is BIOS and UEFI? What's the difference? Why is it important to know?](#EngBiosUEFI)
 3. [Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).](#EngWriteImage)
-	* [In Windows](#EngWriteWindows)
-	* [In Linux](#EngWriteLinux)
+	1. [In Windows](#EngWriteWindows)
+	2. [In Linux](#EngWriteLinux)
 4. [BIOS and PC startup menu.](#EngBIOSMenu)
 5. [How to check which mode is running (on Linux, on Windows)?](#EngUEFI)
 6. [Partitioning of boot partition disks in MBR and UEFI (one OS, multiple OS).](#EngPartedBoot)
+	1. [What is Linux?](#EngHowLinux)
+	2. [What does the Linux Kernel mean?](#EngLinuxHeaders)
+	3. [What is a boot partition and is it needed?](#EngBootLoadPart)
+	4. [Boot partition file systems.](#EngFileSystemBoot)
 7. [Recommendations for marking up the remaining partitions in MBR and UEFI.](#engPartedElse)
+	1. [Swap file.](#Engswappiness)
+	2. [Other sections.](#EngElsePartition)
 
 ---
 
@@ -1108,7 +1120,7 @@ Otherwise, if you need to install **Linux** next to **Windows**, you can forget 
 
 ## <a name="EngWriteImage">3. Writing an Archlinux disk image to a USB flash drive (in Linux, in Windows).</a>
 
-### <a name="EngWriteWindows">In Windows.</a>
+### <a name="EngWriteWindows">3.1. In Windows.</a>
 
 Being in Windows - the first thing we need to download a few additional utilities. 
 
@@ -1245,7 +1257,7 @@ qemu-system-x86_64 ^
 
 ---
 
-### <a name="EngWriteLinux">In Linux.</a>
+### <a name="EngWriteLinux">3.2. In Linux.</a>
 
 * The OS image itself is **Archlinux**. 
 	+ You can download from [of. site](https://archlinux.org/download /) of the *Downloads section.
