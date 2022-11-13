@@ -1,5 +1,5 @@
-* [Russian text](#Russian)
-* [English text](#English)
+* [Russian text.](#Russian)
+* [English text.](#English)
 
 <a name="Russian"></a>
 
