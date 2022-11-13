@@ -561,13 +561,19 @@ $ find /sys/firmware/ -type d -iname "efi" | wc -l
 3. [Что такое загрузочный раздел и нужен ли он ?](#BootLoadPart)
 4. [Файловые системы загрузочных разделов.](#FileSystemBoot)
 
-### <a name="HowLinux">Что такое Linux ?</a>
+### <a name="HowLinux">6.1. Что такое Linux ?</a>
 
 **Linux (Линукс)** — семейство **Unix-подобных** операционных систем (ОС) на базе ядра Линукс.
 **Unix-подобные ОС** — это свободные/открытые операционные системы, которые создавались под влиянием Unix.
 Точных стандартов для определения этого термина не существует, поэтому разрешены разные точки зрения о том, можно ли считать определенный продукт Unix-подобным или нет.
 
-### <a name="LinuxHeaders">Что значит Ядро Linux ?</a>
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
+### <a name="LinuxHeaders">6.2. Что значит Ядро Linux ?</a>
 
 **Ядро Linux** — это ядро операционной системы, которое является основой операционных систем семейства Linux.
 На самом деле Linux — это одновременно две вещи:
@@ -664,7 +670,13 @@ Linux может выглядеть как угодно — смотря что 
 
 Дистрибутивы Linux выглядят по-разному в зависимости от того, какой оконный менеджер там стоит. Можно вообще обойтись без него и управлять всем из командной строки, как это делают на серверах.
 
-### <a name="BootLoadPart">Что такое загрузочный раздел и нужен ли он ?</a>
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
+### <a name="BootLoadPart">6.3. Что такое загрузочный раздел и нужен ли он ?</a>
 
 Загрузочный раздел - это основной раздел, содержащий загрузчик, часть программного обеспечения, ответственную за загрузку операционной системы.
 
@@ -731,7 +743,13 @@ Windows 7, 8 и 10 создают раздел «Зарезервировано 
 
 Загрузочный раздел обязательно нужен. Он развязывает вам руки. В случае проблем с самой ОС - вам не обязательно полностью переустанавливать ту или иную систему. Достаточно восстановить только системный раздел. Ну а т.к. загрузчик не тронут, то и переустанавливать или восстанавливать его не требуется и загрузка пройдёт в штатном режиме. В другом примере - в случае проблем с одним только загрузчиком без загрузочного раздела вам бы пришлось полностью переустанавливать систему. При наличии загрузочного раздела - вам нужно работать только с ним, не затрагивая вашу соновную ОС.
 
-### <a name="FileSystemBoot">Файловые системы загрузочных разделов.</a>
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
+### <a name="FileSystemBoot">6.4. Файловые системы загрузочных разделов.</a>
 
 В теории файловая система у загрузочного раздела по пути монтирования **/boot** должна совпадать с файловой системой основного системного (корневого) раздела. Однако, для этого раздела, кроме **EFI** раздела и **NTFS**, вы можете выбрать абсолютно любую файловую систему. 
 
@@ -841,6 +859,12 @@ vm.swappiness=10
 
 2-4 Гб чаще всего будет вполне достаточно для большинства современных нужд и современного оборудования.
 
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
 ### <a name="ElsePartition">7.2 Остальные разделы.</a>
 
 #### <a name="FileSystem">7.2.1. Что такое файловая система?</a>
@@ -864,6 +888,12 @@ vm.swappiness=10
 * **Btrfs** или **B-Tree File System** - это совершенно новая файловая система, которая сосредоточена на отказоустойчивости, легкости администрирования и восстановления данных. Файловая система объединяет в себе очень много новых интересных возможностей, таких как размещение на нескольких разделах, поддержка подтомов, изменение размера не лету, создание мгновенных снимков, а также высокая производительность. Многими пользователями до сих пор (2022) считается нестабильной. Тем не менее, она уже используется как файловая система по умолчанию в **OpenSUSE** и **SUSE Linux**.
 
 Другие файловые системы, такие как **NTFS**, **FAT**, **HFS** могут использоваться в **Linux**, но корневая файловая система **linux** на них не устанавливается, поскольку они для этого не предназначены.
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
 
 #### <a name="Mounting">7.2.2. Что такое монтирование?</a>
 
@@ -890,6 +920,12 @@ Linux имеет единую корневую файловую систему, 
 Также будут подключаться и другие разделы вашего диска. Создаётся директория для их использования, а затем подключается раздел в созданную директорию.
 
 По идее вы можете использовать любые указанные выше файловые системы для каждого раздела отдельно. Однако, чтобы работа системы была наиболее стабильной рекомендуется использоваться для всех разделов одинаковые файловые системы, кроме раздела **EFI**. Конкретно для него только **FAT32**.
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
 
 #### <a name="Recomendation">7.2.3. Рекомендации.</a>
 
@@ -930,6 +966,12 @@ Linux имеет единую корневую файловую систему, 
 * Раздел **/opt** - **ext4** - минимум 20 ГБ. Однако, это зависит от того, будете ли вы использовать веб-сервер, XAMP, веб-сайты и т.д. и т.п. Возможно объем придётся значительно увеличить или наоборот уменьшить. Т.е. да, он чаще всего используется лишь на серверах. Как вариант его можно использовать как некий **Program Files** для пользовательских программ и использовать для нескольких **Linux**-ов. Не одновременно конечно.
 * Раздел **/home** - **ext4** - от 100...150 ГБ. Зависит от ваших потребностей.
 * И корневой **/** - **ext4** - весь оставшийся объем.
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
 
 #### <a name="fstab">7.2.4. Что такое fstab?</a>
 
@@ -1524,6 +1566,12 @@ To begin with, let's define a few concepts with you:
 **Unix-like OS** are free/open operating systems that were created under the influence of Unix.
 There are no exact standards for defining this term, so different points of view are allowed about whether a certain product can be considered Unix-like or not.
 
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
 ### <a name="EngLinuxHeaders">6.2. What does the Linux Kernel mean ?</a>
 
 **The Linux kernel** is the operating system kernel, which is the basis of the Linux family of operating systems.
@@ -1621,6 +1669,12 @@ Linux can look like anything — depending on what you like. When you look at th
 
 Linux distributions look different depending on which window manager is there. You can do without it altogether and manage everything from the command line, as they do on servers.
 
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
 ### <a name="EngBootLoadPart">6.3. What is a boot partition and is it needed?</a>
 
 The boot partition is the main partition containing the bootloader, the piece of software responsible for loading the operating system.
@@ -1687,6 +1741,12 @@ At the same time, the work of *GRUB* consists of several stages.
 The structure of *2 Stages* allows *GRUB* to have a fairly large volume (~20-30K). Therefore, *GRUB* is quite complex and well configurable, compared to most boot loaders, which are more compact and easier to fit into the restrictions for the Partition Table.
 
 A boot partition is required. He unties your hands. In case of problems with the OS itself, you do not have to completely reinstall this or that system. It is enough to restore only the system partition. Well, since the loader is not touched, then you do not need to reinstall or restore it and the download will take place in normal mode. In another example, in case of problems with only one bootloader without a boot partition, you would have to completely reinstall the system. If there is a boot partition, you need to work only with it, without affecting your sonova OS.
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
 
 ### <a name="EngFileSystemBoot">6.4. Boot partition file systems.</a>
 
@@ -1790,9 +1850,13 @@ In general, on modern kernels it is normal to have a **swap** of several gigabyt
 
 2-4 GB will most often be quite enough for most modern needs and modern equipment.
 
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
 ### <a name="EngElsePartition">7.2 Other sections.</a>
-
-
 
 #### <a name="EngFileSystem">7.2.1. What is a file system?</a>
 
@@ -1815,6 +1879,12 @@ Each Linux distribution allows you to use one of these file systems, each of the
 * **Btrfs** or **B-Tree File System** is a completely new file system that focuses on fault tolerance, ease of administration and data recovery. The file system combines a lot of new interesting features, such as placement on multiple partitions, support for subtomes, resizing on the fly, creating snapshots, as well as high performance. Many users still (2022) are considered unstable. However, it is already used as the default filesystem in **openSUSE** and **SUSE Linux**.
 
 Other file systems such as **NTFS**, **FAT**, **HFS** can be used in **Linux**, but the root file system **linux** is not installed on them, because they are not intended for this.
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
 
 #### <a name="EngMounting">7.2.2. What is mounting?</a>
 
@@ -1841,6 +1911,12 @@ At the same time, in the **UEFI** mode, the efi partition of the same name will 
 Other partitions of your disk will also be connected. A directory is created for their use, and then a section is connected to the created directory.
 
 In theory, you can use any of the above file systems for each partition separately. However, in order for the system to be most stable, it is recommended to use the same file systems for all partitions, except for the **EFI** partition. Specifically for him only **FAT32**.
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
 
 #### <a name="EngRecomendation">7.2.3. Recommendations.</a>
 
@@ -1881,6 +1957,12 @@ Now we need to talk about the recommendations for the minimum volume of each par
 * Partition **/opt** - **ext4** - minimum 20 GB. However, it depends on whether you will use a web server, XAMP, websites, etc., etc. Perhaps the volume will have to be significantly increased or vice versa reduced. Ie, yes, it is most often used only on servers. Alternatively, it can be used as a kind of **Program Files** for user programs and used for several **Linux**s. Not at the same time, of course.
 * Partition **/home** - **ext4** - from 100...150 GB. Depends on your needs.
 * And root **/** - **ext4** - the entire remaining volume.
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
 
 #### <a name="Engfstab">7.2.4. What is fstab?</a>
 
