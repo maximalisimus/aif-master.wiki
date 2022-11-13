@@ -567,6 +567,93 @@ $ find /sys/firmware/ -type d -iname "efi" | wc -l
 
 Отдельной операционной системы под названием Linux нет, но если вы знаете принципы работы одной системы, то вы легко сможете разобраться в любой другой.
 
+Ядро операционной системы – это тоже программа, написанная на том или ином языке программирования и скомпилированная в исполняемый файл. Однако, в отличии от других программ, ядро всегда загружается первым и потом постоянно "сидит" в определенной области оперативной памяти. То есть это программа, которая всегда находится в запущенном состоянии и взаимодействует, с одной стороны, с железом, а с другой – с системными и пользовательскими программами.
+
+В коде ядра особо выделяют драйверы устройств. Драйвер — это программа, которая работает как инструкция для операционной системы. Драйвер объясняет системе, как пользоваться каким-то устройством. 
+
+Устройство — это то, что физически подключается к компьютеру
+
+* видеокарта,
+* мышь,
+* криптотокен,
+* монитор,
+* сканер,
+* джойстик для игр.
+
+Драйвер рассказывает компьютеру, как этим железом пользоваться, что оно умеет, какие команды понимает и как это железо могут использовать другие программы.
+
+Технически драйвер — это программа, которая висит в памяти компьютера всё время, пока компьютеру нужно это устройство.
+
+Операционная система в компьютере знает и умеет многое, в том числе и работать со стандартным оборудованием. Стандартным — это значит тем, которое предоставляет стандартные возможности.
+
+Например, клавиатура, мышь или веб-камера — это стандартное оборудование, потому что независимо от производителя они делают примерно одно и то же.
+
+Разработчики операционной системы знают про такое оборудование, поэтому могут написать стандартные драйверы, которые подойдут к большинству устройств. Именно поэтому мы можем купить в магазине новую мышь и просто подключить её к компьютеру без установки дополнительных программ — операционная система сама разберётся, что делать.
+
+Но бывает так, что разработчики добавили в устройство нестандартные возможности: переназначение сочетаний клавиш, сделали мышь с несколькими колёсиками или встроенный лазерный дальномер в видеокамеру. В этом случае компьютер не разберётся, как этим всем пользоваться, потому что в стандартных драйверах про это ничего нет.
+
+В таких случаях разработчики устройств пишут свой драйвер, который объяснит компьютеру, как пользоваться всеми возможностями устройства. Этот драйвер нужно будет установить.
+
+Ещё бывает так, что оборудование хоть и стандартное, но сложное, например, видеокарта или принтер. Каждый производитель добавляет свои функции и технологии, которые считает нужными, и чаще всего они не совпадают с другими. Если подключить такое устройство к компьютеру, то компьютер, скорее всего, разберётся, что именно в него воткнули, то как с этим работать — неизвестно.
+
+Здесь тоже нужны драйверы — они идут или в комплекте с устройством на компакт-диске или их качают с официального сайта производителя. Чем сложнее устройство, тем больше вероятность, что без установки дополнительных драйверов оно работать не будет.
+
+Конкретный драйвер не всегда загружается в память вместе с остальной частью ядра. Он туда грузится, лишь когда возникает потребность в ресурсах устройства. Так экономится память, но в ущерб скорости.
+
+В **Windows** тоже есть ядро. Как правило, пользователь видит лишь то, что работает в пользовательском режиме; режим ядра, в котором операционная система общается с оборудованием, ему недоступен.
+
+Доступ же к ядру Linux открыт каждому.
+
+По сути ядро в **Windows** выполняет те же самые функции, что и ядро **Linux**. 
+
+Задача ядра — общаться с аппаратным и программным обеспечением и максимально эффективно управлять ресурсами системы. Оно взаимодействует с оборудованием через драйверы, которые в него включены. 
+
+Таким образом, когда приложение хочет что-то сделать (скажем, изменить настройку громкости динамиков), оно может просто отправить этот запрос ядру, и ядро ​​может использовать драйвер для динамиков, чтобы фактически изменить громкость.
+
+Исходный код ядра **Linux**, в отличие от ядра **Windows, открыт и доступен каждому желаеющему. Последние обновления можно посмотреть на оф. сайте [Kernel.org](https://www.kernel.org/).
+
+Помимо обычного ядра существует ядро **LTS**. 
+
+Вы часто будете видеть выпуск новой версии ядра каждые два-три месяца. Это то, на что нацелена команда сопровождения ядра, но у нее нет установленного срока.
+
+Новая версия ядра (часто) выпускается Линусом Торвальдсом, когда она готова. Обычно это происходит каждые 2-3 месяца. Релиз объявляется «стабильным» и обычно нумеруется в формате Х.У.
+
+Но это не конец развития X.Y. Стабильный выпуск получает дополнительные меньшие выпуски для исправления ошибок. Эти небольшие релизы добавляют еще одну точку в стабильное ядро, чтобы сделать его похожим на X.Y.Z.
+
+Хотя X.Y (часто) выпускается создателем Linux, Линусом Торвальдсом, ответственность за поддержку стабильного ядра X.Y, слияние исправлений ошибок и выпуск версий X.Y.Z возлагается на разработчиков ядра.
+
+Как и в случае с выпуском, нет фиксированных дат и расписания, как долго будет поддерживаться версия ядра.
+
+Для ядра LTS также нет установленного графика выпуска. Обычно каждый год выпускается один выпуск ядра LTS, чаще всего это последний выпуск в году, и он поддерживается не менее двух лет. Но опять же, здесь также нет установленных правил.
+
+Специалист по сопровождению LTS-ядра может согласиться поддерживать определенное LTS-ядро дольше обычного двухлетнего периода. Соглашение заключается на основе необходимости и вовлеченности.
+
+Это часто случается с проектами Android. Поскольку двух лет недостаточно для производителей, чтобы обеспечить поддержку своих аппаратных и программных функций, вы часто обнаружите, что некоторые ядра LTS поддерживаются в течение шести лет.
+
+Если вы проверите версию ядра Linux, вы можете обнаружить, что в вашем дистрибутиве используется старое ядро. Также возможно, что срок службы ядра, предлагаемого дистрибутивом, истек, как указано на веб-сайте ядра.
+
+Не паникуйте. Разработчики дистрибутива позаботятся об обновлении ядра для исправления ошибок и уязвимостей. Если вы не используете неизвестный дистрибутив Linux, вы можете доверять своему дистрибутиву.
+
+Самое важное в ядре **LTS** поддержка драйверов старого оборудования. Таким образом - оно не только стабильно, но и ещё существует большая вероятность того, что вам не придётся устанавливать драйвера для различных устройств отдельно, в ручную.
+
+Процесс сопровождения и поддержки любого ПО - это процесс улучшения, оптимизации и устранения дефектов ПО после передачи в эксплуатацию. 
+
+В ходе сопровождения в программу вносятся изменения, с тем, чтобы исправить обнаруженные в процессе использования дефекты и недоработки, а также для добавления новой функциональности, с целью повысить удобство использования и применимость ПО.
+
+Однако, ядро практически не видимо для пользователя, его нельзя «открыть», у него нет видимых для пользователя окон и кнопок. В ядро даже нельзя ввести команду с клавиатуры. 
+
+Поверх ядра Linux разные программисты сделали свои версии операционных систем: RedHat, Ubuntu, Linux Mint, Debian, Fedora, Calculate Linux, Alt Linux и много-много других. Вот и получается, что ядро в основе — одно, а дистрибутивов Linux — много.
+
+Дистрибутив Linux — это когда разные компании и разработчики берут ядро и добавляют сверху какой-то набор программ: оболочки, компиляторы, драйверы и всё остальное. Это уже становится полноценной операционной системой, и каждая из таких сборок имеет своё название.
+
+Количество дистрибутивов Linux огромно — около 500 более-менее известных и бесчисленное множество разных сборок под разные задачи.
+
+Любой человек, почитав полдня документацию и сформулировав свою задачу, сможет собрать собственный дистрибутив Linux — например под старый компьютер, для обучения, напичканный играми или для веб-разработки.
+
+Linux может выглядеть как угодно — смотря что вам нравится. Когда вы смотрите на окна операционной системы, на самом деле вы смотрите на специальную программу-менеджер. Это надстройка над ядром, которая рисует красивые окна. В операционных системах Windows и MacOS оконные менеджеры стандартные и не меняются, а в Linux можно выбрать свой.
+
+Дистрибутивы Linux выглядят по-разному в зависимости от того, какой оконный менеджер там стоит. Можно вообще обойтись без него и управлять всем из командной строки, как это делают на серверах.
+
 ### <a name="BootLoadPart">Что такое загрузочный раздел и нужен ли он ?</a>
 
 Загрузочный раздел - это основной раздел, содержащий загрузчик, часть программного обеспечения, ответственную за загрузку операционной системы.
@@ -1317,6 +1404,93 @@ In fact, Linux is two things at the same time:
 2. The name of the family of operating systems, which, according to various estimates, includes more than 300 operating systems for various tasks.
 
 There is no separate operating system called Linux, but if you know the principles of one system, then you can easily figure out any other.
+
+The core of the operating system is also a program written in a particular programming language and compiled into an executable file. However, unlike other programs, the kernel is always loaded first and then constantly "sits" in a certain area of RAM. That is, it is a program that is always running and interacts, on the one hand, with hardware, and on the other – with system and user programs.
+
+Device drivers are highlighted in the kernel code. A driver is a program that works as an instruction for the operating system. The driver explains to the system how to use some device. 
+
+A device is something that is physically connected to a computer
+
+* video card,
+* mouse,
+* cryptotoken,
+* monitor,
+* scanner,
+* joystick for games.
+
+The driver tells the computer how to use this hardware, what it can do, what commands it understands and how other programs can use this hardware.
+
+Technically, a driver is a program that hangs in the computer's memory all the time while the computer needs this device.
+
+The operating system in the computer knows and knows a lot, including working with standard equipment. Standard — it means the one that provides standard features.
+
+For example, a keyboard, mouse or webcam are standard equipment, because regardless of the manufacturer they do about the same thing.
+
+Operating system developers know about such hardware, so they can write standard drivers that will fit most devices. That's why we can buy a new mouse in the store and simply connect it to the computer without installing additional programs — the operating system will figure out what to do by itself.
+
+But it happens that the developers have added non-standard features to the device: reassigning keyboard shortcuts, making a mouse with several wheels or a built-in laser rangefinder in a video camera. In this case, the computer will not figure out how to use it all, because there is nothing about it in the standard drivers.
+
+In such cases, device developers write their own driver, which will explain to the computer how to use all the features of the device. This driver will need to be installed.
+
+It also happens that the equipment, although standard, is complex, for example, a video card or a printer. Each manufacturer adds its own functions and technologies that it considers necessary, and most often they do not coincide with others. If you connect such a device to a computer, then the computer will most likely figure out what exactly was stuck in it, then how to work with it is unknown.
+
+Drivers are also needed here — they come either bundled with the device on a CD or they are downloaded from the official manufacturer's website. The more complex the device, the more likely it is that it will not work without installing additional drivers.
+
+A particular driver is not always loaded into memory along with the rest of the kernel. It is loaded there only when there is a need for device resources. This saves memory, but at the expense of speed.
+
+**Windows** also has a kernel. As a rule, the user sees only what works in user mode; the kernel mode in which the operating system communicates with the hardware is not available to him.
+
+Access to the Linux kernel is open to everyone.
+
+In fact, the kernel in **Windows** performs the same functions as the kernel of **Linux**. 
+
+The core's task is to communicate with hardware and software and manage system resources as efficiently as possible. It interacts with the hardware through the drivers that are included in it. 
+
+So when an application wants to do something (say, change the speaker volume setting), it can just send that request to the kernel, and the kernel can use the driver for the speakers to actually change the volume.
+
+The source code of the **Linux** kernel, unlike the **Windows kernel, is open and accessible to everyone who wants. The latest updates can be viewed on the official website [Kernel.org ](https://www.kernel.org /).
+
+In addition to the regular kernel, there is a **LTS** kernel. 
+
+You will often see the release of a new kernel version every two to three months. This is what the core maintenance team is aiming for, but it doesn't have a set deadline.
+
+A new kernel version is (often) released by Linus Torvalds when it is ready. This usually happens every 2-3 months. The release is declared "stable" and is usually numbered in the X.U. format.
+
+But this is not the end of X.Y. development. The stable release gets additional smaller releases to fix bugs. These small releases add another point to the stable core to make it look like X.Y.Z.
+
+Although X.Y is (often) released by the creator of Linux, Linus Torvalds, the responsibility for maintaining a stable X.Y kernel, merging bug fixes and releasing versions of X.Y.Z rests with the kernel developers.
+
+As with the release, there are no fixed dates and schedules for how long the kernel version will be supported.
+
+There is also no set release schedule for the LTS core. Usually, there is one release of the LTS core every year, most often it is the last release of the year, and it is supported for at least two years. But again, there are no set rules here either.
+
+An LTS core maintenance specialist may agree to maintain a particular LTS core for longer than the usual two-year period. The agreement is concluded on the basis of necessity and involvement.
+
+This often happens with Android projects. Since two years is not enough for manufacturers to provide support for their hardware and software features, you will often find that some LTS cores are supported for six years.
+
+If you check the Linux kernel version, you may find that your distribution uses an old kernel. It is also possible that the lifetime of the kernel offered by the distribution has expired, as indicated on the kernel website.
+
+Don't panic. The distribution developers will take care of updating the kernel to fix bugs and vulnerabilities. If you are not using an unknown Linux distribution, you can trust your distribution.
+
+The most important thing in the kernel is **LTS** support for drivers of old hardware. Thus, it is not only stable, but there is also a high probability that you will not have to install drivers for various devices separately, manually.
+
+The process of maintenance and support of any software is the process of improving, optimizing and eliminating software defects after commissioning. 
+
+In the course of maintenance, changes are made to the program in order to correct defects and shortcomings detected during use, as well as to add new functionality in order to increase the usability and applicability of the software.
+
+However, the kernel is practically not visible to the user, it cannot be "opened", it has no windows and buttons visible to the user. You can't even enter a command from the keyboard into the kernel. 
+
+On top of the Linux kernel, different programmers have made their own versions of operating systems: RedHat, Ubuntu, Linux Mint, Debian, Fedora, Calculate Linux, Alt Linux and many, many others. So it turns out that the core is based on one, and there are many Linux distributions.
+
+Linux distribution is when different companies and developers take the kernel and add some set of programs on top: shells, compilers, drivers and everything else. This is already becoming a full-fledged operating system, and each of these assemblies has its own name.
+
+The number of Linux distributions is huge — about 500 more or less well-known and countless different assemblies for different tasks.
+
+Anyone who has read the documentation for half a day and formulated their task will be able to assemble their own Linux distribution — for example, for an old computer, for training, stuffed with games or for web development.
+
+Linux can look like anything — depending on what you like. When you look at the windows of the operating system, you are actually looking at a special manager program. This is an add-on above the core that draws beautiful windows. In Windows and macOS operating systems, window managers are standard and do not change, and in Linux you can choose your own.
+
+Linux distributions look different depending on which window manager is there. You can do without it altogether and manage everything from the command line, as they do on servers.
 
 ### <a name="EngBootLoadPart">What is a boot partition and is it needed?</a>
 
