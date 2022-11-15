@@ -11,17 +11,17 @@
 
 **Оглавление**
 
-1. [Зависимости.](#Depends)
+1. [Утилиты, без которых ничего не будет работать.](#Depends)
 	1. [Обязательные утилиты.](#requires)
 	2. [Необязательные утилиты.](#notreq)
-2. [Использование Makefile.](#makefile)
-3. [PKGBUILD.](#pkgbuild)
-4. [Установка / удаление ZST.](#zst)
+2. [Установка с помощью Makefile.](#makefile)
+3. [Сборка пакета с помощью PKGBUILD.](#pkgbuild)
+4. [Установка / удаление пакета.](#zst)
 5. [Запуск скрипта.](#run)
 
 ---
 
-## <a name="Depends">1. Зависимости.</a>
+## <a name="Depends">1. Утилиты, без которых ничего не будет работать.</a>
 
 ### <a name="requires">1.1. Обязательные утилиты.</a>
 
@@ -53,7 +53,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 Пакет **dialog** предоставляет псевдографический интерфейс для использования в данном скрипте. В **ncurses** и **lib32-ncurses** содержутся библиотеки, необходимыя для работы пакета **dialog**. Возможно **lib32-ncurses** и не нужна, но лучше не рисковать.
 
-В **util-linux** содержится множество важных утилит для просмотра, поиска и разметки любых дисков - как в **MBR**, так и в **GPT**.
+В **util-linux** содержится множество важных утилит для просмотра, поиска и разметки любых дисков (и в **MBR**, и в **GPT**) и многие другие полезные утилиты, включая форматирование в заданную файловую систему и монтирование (подключение) разделов дисков.
 
 * blkid
 * cfdisk
@@ -62,8 +62,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 * mkfs
 * mount
 * umount
-
-И множество других важных утилит.
+* И множество других важных утилит.
 
 Утилита **python** любой версии нужна для работы системы фильтрации и проверки пакетов во время установки.
 
@@ -92,15 +91,11 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 Утилита **gptfdisk** - нужна только в режиме **UEFI**. Это утилита для разметки дисков с таблицей **GPT**.
 
----
+Установить эти утилиты можно так.
 
-[К оглавлению](#Oglavlenie)
-
----
-
-## <a name="makefile">2. Использование Makefile.</a>
-
-
+``` bash
+$ sudo pacman -S parted gptfdisk --noconfirm
+```
 
 ---
 
@@ -108,7 +103,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ---
 
-## <a name="pkgbuild">3. PKGBUILD.</a>
+## <a name="makefile">2. Установка с помощью Makefile.</a>
 
 
 
@@ -118,7 +113,17 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ---
 
-## <a name="zst">4. Установка / удаление ZST.</a>
+## <a name="pkgbuild">3. Сборка пакета с помощью PKGBUILD.</a>
+
+
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
+## <a name="zst">4. Установка / удаление пакета.</a>
 
 
 
@@ -148,17 +153,17 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 **Table of contents**
 
-1. [Dependencies.](#EngDepends)
+1. [Utilities without which nothing will work.](#EngDepends)
 	1. [Required utilities.](#Engrequires)
 	2. [Optional utilities.](#Engnotreq)
-2. [Using a Makefile.](#Engmakefile)
-3. [PKGBUILD.](#Engpkgbuild)
-4. [Installing/removing ZST.](#Engzst)
+2. [Installation using Makefile.](#Engmakefile)
+3. [Building a package using PKGBUILD.](#Engpkgbuild)
+4. [Installing/removing a package.](#Engzst)
 5. [Running the script.](#Engrun)
 
 ---
 
-## <a name="EngDepends">1. Dependencies.</a>
+## <a name="EngDepends">1. Utilities without which nothing will work.</a>
 
 ### <a name="Engrequires">1.1. Required utilities.</a>
 
@@ -180,7 +185,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ---
 
-## <a name="Engmakefile">2. Using a Makefile.</a>
+## <a name="Engmakefile">2. Installation using Makefile.</a>
 
 
 
@@ -190,7 +195,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ---
 
-## <a name="Engpkgbuild">3. PKGBUILD.</a>
+## <a name="Engpkgbuild">3. Building a package using PKGBUILD.</a>
 
 
 
@@ -200,7 +205,7 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ---
 
-## <a name="Engzst">4. Installing/removing ZST.</a>
+## <a name="Engzst">4. Installing/removing a package.</a>
 
 
 
