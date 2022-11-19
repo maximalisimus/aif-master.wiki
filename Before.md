@@ -30,6 +30,7 @@
 		2. [Что такое монтирование?](#Mounting)
 		2. [Рекомендации.](#Recomendation)
 		3. [Что такое fstab?](#fstab)
+8. [Список литературы.](#literature)
 
 ---
 
@@ -1002,6 +1003,34 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 
 ---
 
+## <a name="literature">8. Список литературы.</a>
+
+1. [UEFI против BIOS – в чем различия и какой из них лучше. Магия разделов.](https://translated.turbopages.org/proxy_u/en-ru.ru.fdfa00a3-6378b173-fe8b768c-74722d776562/https/www.partitionwizard.com/partitionmagic/uefi-vs-bios.html)
+2. [Losst.pro: ЧЕМ ОТЛИЧАЕТСЯ UEFI ОТ BIOS.](https://losst.pro/chem-otlichaetsya-uefi-ot-bios)
+3. [ArchWiki: Partitioning (Русский).](https://wiki.archlinux.org/title/Partitioning_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+4. [ArchWiki: Unified Extensible Firmware Interface (Русский).](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+5. [ArchWiki: Swap (Русский).](https://wiki.archlinux.org/title/Swap_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+6. [ArchWiki: USB flash installation medium (Русский).](https://wiki.archlinux.org/title/USB_flash_installation_medium_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+7. [Как зайти в Boot Menu на стационарном ПК или ноутбуке.](https://vellisa.ru/kak-zayti-boot-menu)
+8. [Обзор Линукс (Linux) — просто о сложном.](https://1linux.ru/info/obzor-os-linux.html)
+9. [Losst.pro: ЧТО ТАКОЕ ЯДРО LINUX.](https://losst.pro/chto-takoe-yadro-linux)
+10. [Типы файловых систем, их предназначение и отличия.](https://timeweb.com/ru/community/articles/tipy-faylovyh-sistem-ih-prednaznachenie-i-otlichiya)
+11. [Ubuntu.ru: Разделы жесткого диска и файловые системы.](https://help.ubuntu.ru/wiki/%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D1%8B_%D0%B8_%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B_linux)
+12. [ArchWiki: fstab (Русский).](https://wiki.archlinux.org/title/Fstab_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+13. [Всё о монтировании: от системного администрирования до IT криминалистики.](https://hackware.ru/?p=14459)
+14. [Losst.pro: РАЗБИВКА ДИСКА ДЛЯ УСТАНОВКИ LINUX.](https://losst.pro/razbivka-diska-dlya-ustanovki-linux)
+15. [ArchWiki: File systems (Русский).](https://wiki.archlinux.org/title/File_systems_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+16. [ArchWiki: QEMU.](https://wiki.archlinux.org/title/QEMU)
+17. [Losst.pro: КАК ПОЛЬЗОВАТЬСЯ QEMU.](https://losst.pro/kak-polzovatsya-qemu)
+18. [ArchWiki: EFI system partition (Русский).](https://wiki.archlinux.org/title/EFI_system_partition_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+19. [ArchWiki: Arch boot process (Русский).](https://wiki.archlinux.org/title/Arch_boot_process_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
+
+---
+
+[К оглавлению](#Oglavlenie)
+
+---
+
 <a name="English"></a>
 
 # Before running the script
@@ -1031,6 +1060,7 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 		2. [What is mounting?](#EngMounting)
 		3. [Recommendations.](#EngRecomendation)
 		4. [What is fstab?](#Engfstab)
+8. [List of literature.](#Engliterature)
 
 ---
 
@@ -1986,6 +2016,34 @@ For example, this is how the entry that needs to be added for **/tmpfs** will lo
 ```
 tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 ```
+
+---
+
+[To the table of contents](#EngOglavlenie)
+
+---
+
+## <a name="Engliterature">8. List of literature.</a>
+
+1. [ArchWiki: File systems.](https://wiki.archlinux.org/title/File_systems)
+2. [ArchWiki: Partitioning.](https://wiki.archlinux.org/title/Partitioning)
+3. [ArchWiki: Unified Extensible Firmware Interface.](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface)
+4. [ArchWiki: Swap.](https://wiki.archlinux.org/title/Swap)
+5. [ArchWiki: USB flash installation medium.](https://wiki.archlinux.org/title/USB_flash_installation_medium)
+6. [ArchWiki: fstab.](https://wiki.archlinux.org/title/Fstab)
+7. [ArchWiki: QEMU.](https://wiki.archlinux.org/title/QEMU)
+8. [UEFI vs BIOS: What is the difference between BIOS and UEFI?](https://www.thewindowsclub.com/difference-between-bios-and-uefi)
+9. [UEFI vs. BIOS: What's the Difference and Which is Better.](https://www.easeus.com/partition-manager-software/uefi-vs-bios.html)
+10. [What Is HP Boot Menu? How To Access Boot Menu Or BIOS. MiniTool Tips.](https://www.minitool.com/data-recovery/hp-boot-menu-options-keys.html)
+11. [What Is Linux?](https://www.linux.com/what-is-linux/)
+12. [RedHat: What is the Linux kernel?](https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel)
+13. [Studfile.net: desktop-course-book-studentguide](https://studfile.net/preview/6071059/page:61/)
+14. [Ubuntu.com: DiskSpace.](https://help.ubuntu.com/community/DiskSpace)
+15. [ArchWiki: EFI system partition.](https://wiki.archlinux.org/title/EFI_system_partition)
+16. [ArchWiki: Arch boot process.](https://wiki.archlinux.org/title/Arch_boot_process)
+17. [Linux File System Explained: Boot Loading, Disk Partitioning, BIOS, UEFI and File System Types.](https://www.tecmint.com/linux-file-system-explained/)
+18. [Man mount.](https://linux.die.net/man/8/mount)
+19. [Ubuntu.com: Mount.](https://help.ubuntu.com/community/Mount)
 
 ---
 
