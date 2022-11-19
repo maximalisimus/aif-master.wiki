@@ -1005,6 +1005,14 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 
 ## <a name="literature">8. Список литературы.</a>
 
+**Обратите Внимание!**
+
+Для данной страницы был использован нижеуказанный материал, но не весь. 
+Определения и уточнения были взяты из разных блогов интернета и разных векипедий. 
+Большая часть материала была составлена автором репозитория, исходя из собственного опыта и знаний. 
+За исключением буквально пары скриншотов (снимков) экрана, определённых состояний ПК, которые заданы указанными ранее условиями. 
+Поэтому список литературы для «факультативного» (т.е. необязательного) чтения, для улучшения знаний в данных областях, не такой большой, как хотелось бы.
+
 1. [UEFI против BIOS – в чем различия и какой из них лучше. Магия разделов.](https://translated.turbopages.org/proxy_u/en-ru.ru.fdfa00a3-6378b173-fe8b768c-74722d776562/https/www.partitionwizard.com/partitionmagic/uefi-vs-bios.html)
 2. [Losst.pro: ЧЕМ ОТЛИЧАЕТСЯ UEFI ОТ BIOS.](https://losst.pro/chem-otlichaetsya-uefi-ot-bios)
 3. [ArchWiki: Partitioning (Русский).](https://wiki.archlinux.org/title/Partitioning_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9))
@@ -2024,6 +2032,14 @@ tmpfs	/tmp	tmpfs	nodev,nosuid,size=7G	0	0
 ---
 
 ## <a name="Engliterature">8. List of literature.</a>
+
+**Please Note!**
+
+The following material was used for this page, but not all of it. 
+Definitions and clarifications were taken from different Internet blogs and different Wikipedia. 
+Most of the material was compiled by the author of the repository, based on his own experience and knowledge. 
+With the exception of literally a couple of screenshots (snapshots) of the screen, certain PC states that are set by the previously specified conditions. 
+Therefore, the list of literature for "optional" (i.e. optional) reading, to improve knowledge in these areas, is not as large as we would like.
 
 1. [ArchWiki: File systems.](https://wiki.archlinux.org/title/File_systems)
 2. [ArchWiki: Partitioning.](https://wiki.archlinux.org/title/Partitioning)
