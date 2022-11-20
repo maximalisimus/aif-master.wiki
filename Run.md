@@ -44,7 +44,7 @@
 Т.е. их обязательно необходимо установить. Сделать это можно следующим образом.
 
 ``` bash
-$ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses util-linux pacman-contrib python wget curl sed gawk grep parted gptdisk --noconfirm
+sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses util-linux pacman-contrib python wget curl sed gawk grep parted gptdisk --noconfirm
 ```
 
 Теперь сделаем некоторые пояснения к каждой утилите для понимания её необходимости.
@@ -210,7 +210,7 @@ mikl ~/002/aif-master $
 Для использования **PKGBUILD** воспользуйтесь следующей командой:
 
 ``` bash
-$ makepkg -sCc
+makepkg -sCc
 ```
 
 Параметры данной команды:
@@ -238,7 +238,7 @@ $ makepkg -sCc
 Общая команда для установки.
 
 ``` bash
-$ sudo pacman -U aif-master-2.8-1-any.pkg.tar.zst --noconfirm
+sudo pacman -U aif-master-2.8-1-any.pkg.tar.zst --noconfirm
 ```
 
 <img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-250-300/scr-252.png">
@@ -246,7 +246,7 @@ $ sudo pacman -U aif-master-2.8-1-any.pkg.tar.zst --noconfirm
 Удаление пакета можно произвести простой командой.
 
 ``` bash
-$ sudo pacman -R aif-master --noconfirm
+sudo pacman -R aif-master --noconfirm
 ```
 
 ---
