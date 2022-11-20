@@ -90,7 +90,114 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ## <a name="makefile">2. Установка с помощью Makefile.</a>
 
+Вы всегда можете установить данный мастер с помощью **Makefile**. У него есть несколько важных параметров, от которых будет зависеть директория установки, а также параметры запуска утилиты или её упаковки в собственный пакет.
 
+Вот эти параметры:
+
+* **DESTDIR** - директория, куда будет производиться сборка скрипта (установка) для его автономной работы.
+* **SETUPDIR** - директория, куда будет произведена установка (сборка скрипта). По умолчанию она начинается с **DESTDIR** и заканчивается на «usr/share». Например «DESTDIR=./post/», тогда «SETUPDIR=./post/usr/share».
+* **DESKTOPEXEC** - по умолчанию она равна «/usr/share». Т.е. это директория где находятся папки со всеми иконками системы, всеми ярлыками приложений, и т.д. и т.п. Например «/usr/share/applications/», «/usr/share/icons/hicolor/».
+* **EXEC** - Файл-источник, т.е. куда должны ссылаться ссылка (ярлык). Т.е. по умолчанию запуск скрипта производится отсюда - «/usr/share/aif-master/aif».
+* **SETUPEXEC** - Полный путь к файлу ссылки, куда его нужно положить. По умолчанию это «$(DESTDIR)usr/bin/$(LABEL_NAME)». Т.е. например «DESTDIR=./post/», тогда «SETUPEXEC=./post/usr/bin/aif-master». «LABEL_NAME» не описывается. По умолчанию она равна «aif-master». Не рекомендуется менять последнюю переменную для корректной работы **Makefile**.
+
+**Остальные переменные не имеют влияния на какие-либо параметры установок или сборок и их не рекомендутся менять для корректной работы Makefile.**
+
+Произведём пробную установку. Для этого создадим отдельную директорию и произведём установку в эту директорию. А затем посмотрим на содержимое этой директории.
+
+``` bash
+$ mkdir -p ./post/
+$ make DESTDIR=./post/ all
+$ make DESTDIR=./post/ install
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-247.png">
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-248.png">
+
+Таким образом мы создали директорию «./post» и произвели сборку и установку в эту директорию. Теперь её содержимое выглядит следующим образом.
+
+```
+mikl ~/002/aif-master $ tree ./post
+./post
+└── usr
+    ├── bin
+    │   └── aif-master -> /usr/share/aif-master/aif
+    └── share
+        ├── aif-master
+        │   ├── aif
+        │   ├── config
+        │   │   ├── dependences_function.sh
+        │   │   ├── dialogrc-conf.sh
+        │   │   ├── installer-variables.sh
+        │   │   ├── list_in_list.py
+        │   │   ├── list-pkg-forms.sh
+        │   │   └── setup_function.sh
+        │   ├── lang
+        │   │   ├── danish.trans
+        │   │   ├── dutch.trans
+        │   │   ├── english.trans
+        │   │   ├── french.trans
+        │   │   ├── german.trans
+        │   │   ├── greek.trans
+        │   │   ├── hungarian.trans
+        │   │   ├── italian.trans
+        │   │   ├── portuguese.trans
+        │   │   ├── russian.trans
+        │   │   └── turkish.trans
+        │   └── modules
+        │       ├── bootloader_functions.sh
+        │       ├── configuration-functions.sh
+        │       ├── core-functions.sh
+        │       ├── devices-config.sh
+        │       ├── gep_functions.sh
+        │       ├── graphics_card.sh
+        │       ├── installation-functions.sh
+        │       ├── luks.sh
+        │       ├── lvm.sh
+        │       ├── main-interfaces.sh
+        │       ├── mount_options.sh
+        │       ├── network.sh
+        │       ├── ntp_configuration.sh
+        │       ├── shell_installer.sh
+        │       ├── swappiness-config.sh
+        │       ├── system-partitioning.sh
+        │       ├── wireless_networks.sh
+        │       ├── xkb-models.conf
+        │       └── xkb-variant.conf
+        ├── applications
+        │   └── aif-master.desktop
+        └── icons
+            └── hicolor
+                ├── 128x128
+                │   └── apps
+                │       └── aif-icon.png
+                ├── 16x16
+                │   └── apps
+                │       └── aif-icon.png
+                ├── 24x24
+                │   └── apps
+                │       └── aif-icon.png
+                ├── 32x32
+                │   └── apps
+                │       └── aif-icon.png
+                ├── 64x64
+                │   └── apps
+                │       └── aif-icon.png
+                └── 96x96
+                    └── apps
+                        └── aif-icon.png
+
+22 directories, 45 files
+mikl ~/002/aif-master $
+```
+
+Теперь попробуем произвести удаление утилиты из этой директории, при помощи того же **Makefile**: `$ make DESTDIR=./post/ uninstall`.
+
+После удаления содержимое директории выглядит следующим образом.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-249.png">
+
+Как видите - некоторые каталоги специально не затрагиваются во избежание проблем с самой системой как таковой, т.к. в них могут присутствовать системные файлы и папки, которые не принадлежат данному установщику. 
 
 ---
 
@@ -100,7 +207,23 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ## <a name="pkgbuild">3. Сборка пакета с помощью PKGBUILD.</a>
 
+Для использования **PKGBUILD** воспользуйтесь следующей командой:
 
+``` bash
+$ makepkg -sCc
+```
+
+Параметры данной команды:
+
+* **-s** - Установить недостающие зависимости с помощью 'pacman'.
+* **C** - Удалять директорию '$srcdir/' перед сборкой пакета.
+* **c** - Удалять ненужные файлы после сборки.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-201-250/scr-250.png">
+
+Данные ключи используются только для того, чтобы у вас не оставалось в системе никакого дополнительного мусора. Таким образом при корректной сборке у вас в директории должен появится установочный пакет, который можно будет в последствии установить в систему. И при этом мусор будет автоматически удалён.
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-250-300/scr-251.png">
 
 ---
 
@@ -110,7 +233,21 @@ $ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget c
 
 ## <a name="zst">4. Установка / удаление пакета.</a>
 
+Установку пакета можно произвести с помощью стандартной команды и ключа «-U» для установки пакета вручную из файла. Если хотите установить сразу без подтверждения воспользуйтесь дополнительным ключом «--noconfirm».
 
+Общая команда для установки.
+
+``` bash
+$ sudo pacman -U aif-master-2.8-1-any.pkg.tar.zst --noconfirm
+```
+
+<img src="https://github.com/maximalisimus/aif-master/blob/master/image/scr-250-300/scr-252.png">
+
+Удаление пакета можно произвести простой командой.
+
+``` bash
+$ sudo pacman -R aif-master --noconfirm
+```
 
 ---
 
