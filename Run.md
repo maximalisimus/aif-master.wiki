@@ -44,7 +44,7 @@
 Т.е. их обязательно необходимо установить. Сделать это можно следующим образом.
 
 ``` bash
-$ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses python wget curl pacman-contrib --noconfirm
+$ sudo pacman -S arch-install-scripts dialog ncurses lib32-ncurses util-linux pacman-contrib python wget curl sed gawk grep parted gptdisk --noconfirm
 ```
 
 Теперь сделаем некоторые пояснения к каждой утилите для понимания её необходимости.
