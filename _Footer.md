@@ -6,6 +6,8 @@
 
 Дата создания: **20.08.2019**
 
+---
+
 ## About
 
 The author of this development **Shadow**: [maximalisimus](https://github.com/maximalisimus).
