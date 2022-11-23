@@ -11,5 +11,5 @@
 <a name="EnglishNav"></a>
 
 # Navigation
-* [Main](https://github.com/maximalisimus/aif-master/wiki/Home "Main")
-* [Before running the script](https://github.com/maximalisimus/aif-master/wiki/Before "Before running the script")
+* [Main](https://github.com/maximalisimus/aif-master/wiki#EnglishText "Main")
+* [Before running the script](https://github.com/maximalisimus/aif-master/wiki/Before#English "Before running the script")
