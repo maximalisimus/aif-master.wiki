@@ -1,7 +1,6 @@
 ## Обо Мне
 
 <details>
-	
 	<summary>Подробнее ...</summary>
 	
 Автор данной разработки **Shadow**: [maximalisimus](https://github.com/maximalisimus).
