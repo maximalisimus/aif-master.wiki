@@ -5,8 +5,8 @@
 <a name="RussianNav"></a>
 
 # Навигация
-1. [Главная](https://github.com/maximalisimus/aif-master/wiki/Home "Главная")
-2. [Перед запуском скрипта](https://github.com/maximalisimus/aif-master/wiki/Before "Перед запуском скрипта")
+1. [Главная](https://github.com/maximalisimus/aif-master/wiki#RussianText "Главная")
+2. [Перед запуском скрипта](https://github.com/maximalisimus/aif-master/wiki/Before#Russian "Перед запуском скрипта")
 
 <a name="EnglishNav"></a>
 
