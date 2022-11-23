@@ -1,6 +1,7 @@
 ## Обо Мне
 <details>
 	<summary>Подробнее ...</summary>
+	
 Автор данной разработки **Shadow**: [maximalisimus](https://github.com/maximalisimus).
 
 Имя автора: **maximalisimus**: [E-Mail](mailto:maximalis171091@yandex.ru).
