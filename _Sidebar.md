@@ -8,6 +8,8 @@
 1. [Главная](https://github.com/maximalisimus/aif-master/wiki#RussianText "Главная")
 2. [Перед запуском скрипта](https://github.com/maximalisimus/aif-master/wiki/Before#Russian "Перед запуском скрипта")
 
+---
+
 <a name="EnglishNav"></a>
 
 # English Navigation
